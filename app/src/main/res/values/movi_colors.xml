@@ -1,0 +1,16 @@
+<resources>
+    <color name="movi_canvas">#F3F4F8</color>
+    <color name="movi_card">#FFFFFF</color>
+    <color name="movi_subtle">#E9EBF2</color>
+    <color name="movi_text">#20212C</color>
+    <color name="movi_secondary">#4C5062</color>
+    <color name="movi_border">#DCE0E9</color>
+    <color name="movi_action">#4E52B2</color>
+    <color name="movi_on_action">#FFFFFF</color>
+    <color name="movi_selection">#E5E5FF</color>
+    <color name="movi_focus">#5B50CB</color>
+    <color name="movi_shade">#11151F</color>
+    <color name="movi_glass">#C922242C</color>
+    <color name="movi_nav_selection">#38FFFFFF</color>
+    <color name="movi_brand_dark_surface">#183C35</color>
+</resources>

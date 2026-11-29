@@ -1,0 +1,22 @@
+<!-- 자료 출처 아이콘 · 24dp × 24dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group android:translateX="-382" android:translateY="-386">
+        <path
+            android:pathData="M389.2 389.9H394.8C395.6 389.9 396.2 390.2 396.7 390.7L400.4 394.4C401 394.9 401.3 395.6 401.3 396.4V404.9C401.3 406.8 400 408.1 398.1 408.1H389.2C387.3 408.1 386 406.8 386 404.9V393.1C386 391.2 387.3 389.9 389.2 389.9Z"
+            android:fillColor="@color/movi_text"
+            android:fillAlpha="0.52" />
+        <path
+            android:pathData="M389.8 399H396.7M389.8 402.5H394.8"
+            android:strokeColor="@color/movi_text"
+            android:strokeWidth="1.9"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M395.3 390.1L400.5 395.2H397.4C396.86 395.201 396.34 394.993 395.949 394.621C395.558 394.248 395.326 393.739 395.3 393.2V390.1Z"
+            android:fillColor="@color/movi_text" />
+    </group>
+</vector>

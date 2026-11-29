@@ -1,0 +1,16 @@
+<!-- 뒤로 아이콘 · 20dp × 20dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group android:translateX="-54" android:translateY="-150">
+        <path
+            android:pathData="M65 157.833H69.5C70.8333 157.833 71.6667 158.667 71.6667 159.917C71.6667 161.167 70.8333 161.917 69.5 161.917H65V157.833Z"
+            android:fillColor="@color/movi_text"
+            android:fillAlpha="0.52" />
+        <path
+            android:pathData="M62.5 153.917C63.25 153.333 64.3333 153.833 64.3333 154.833V157.833H66.9167V161.917H64.3333V165.083C64.3333 166.083 63.25 166.583 62.5 165.917L56.25 161C55.5 160.417 55.5 159.417 56.25 158.833L62.5 153.917Z"
+            android:fillColor="@color/movi_text" />
+    </group>
+</vector>

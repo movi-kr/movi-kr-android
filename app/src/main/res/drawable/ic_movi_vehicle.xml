@@ -1,0 +1,17 @@
+<!-- 차량 (하단 바 홈 탭) 아이콘 · 24dp × 24dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group android:translateX="-58" android:translateY="-306">
+        <path
+            android:pathData="M66.8 313.2H73.9L76 317.3H64.9L66.8 313.2Z"
+            android:fillColor="@color/movi_text"
+            android:fillAlpha="0.52" />
+        <path
+            android:pathData="M64 316.8L65.7 313C65.9221 312.552 66.264 312.175 66.6877 311.91C67.1114 311.646 67.6003 311.503 68.1 311.5H73.3C74.4 311.5 75.3 312.1 75.8 313L77.5 316.6C79.2 316.9 79.9 317.9 79.9 319.6V322.3C79.9 323.3 79.1 324.2 78 324.2H77.2C77.0375 324.791 76.6853 325.313 76.1976 325.685C75.7098 326.057 75.1134 326.258 74.5 326.258C73.8866 326.258 73.2902 326.057 72.8024 325.685C72.3146 325.313 71.9624 324.791 71.8 324.2H67.4C67.2375 324.791 66.8853 325.313 66.3976 325.685C65.9098 326.057 65.3134 326.258 64.7 326.258C64.0866 326.258 63.4902 326.057 63.0024 325.685C62.5146 325.313 62.1624 324.791 62 324.2H61.5C60.5 324.2 59.8 323.4 59.8 322.5V319.9C59.8 318.4 60.5 317.6 62.1 317.2L64 316.8ZM65.8 317H75.3L74.1 314H67.1L65.8 317Z"
+            android:fillColor="@color/movi_text"
+            android:fillType="evenOdd" />
+    </group>
+</vector>

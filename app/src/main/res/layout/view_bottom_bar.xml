@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/movi_bottom_bar"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/movi_space_8">
+
+    <ImageButton
+        android:id="@+id/bottom_tab_home"
+        style="@style/Widget.Movi.BottomTab"
+        android:contentDescription="@string/bottom_tab_home"
+        android:src="@drawable/ic_movi_vehicle" />
+
+    <ImageButton
+        android:id="@+id/bottom_tab_search"
+        style="@style/Widget.Movi.BottomTab"
+        android:contentDescription="@string/bottom_tab_search"
+        android:src="@drawable/ic_movi_search" />
+
+    <ImageButton
+        android:id="@+id/bottom_tab_compare"
+        style="@style/Widget.Movi.BottomTab"
+        android:contentDescription="@string/bottom_tab_compare"
+        android:src="@drawable/ic_movi_compare" />
+
+    <ImageButton
+        android:id="@+id/bottom_tab_profile"
+        style="@style/Widget.Movi.BottomTab"
+        android:contentDescription="@string/bottom_tab_profile"
+        android:src="@drawable/ic_movi_profile" />
+</LinearLayout>

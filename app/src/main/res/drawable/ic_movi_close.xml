@@ -1,0 +1,28 @@
+<!-- 닫기 아이콘 · 20dp × 20dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group android:translateX="-150" android:translateY="-150">
+        <path
+            android:pathData="M158 162L155.167 164.833"
+            android:strokeColor="@color/movi_text"
+            android:strokeWidth="2.83333"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeAlpha="0.52" />
+        <path
+            android:pathData="M155.167 155.167L164.833 164.833"
+            android:strokeColor="@color/movi_text"
+            android:strokeWidth="2.83333"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M164.833 155.167L159 161"
+            android:strokeColor="@color/movi_text"
+            android:strokeWidth="2.83333"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

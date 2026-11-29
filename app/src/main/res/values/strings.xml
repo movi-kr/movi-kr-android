@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Movi</string>
+    <string name="bottom_tab_home">홈</string>
+    <string name="bottom_tab_search">검색</string>
+    <string name="bottom_tab_compare">비교</string>
+    <string name="bottom_tab_profile">마이페이지</string>
+    <string name="movi_wordmark_description">Movi 워드마크</string>
+    <string name="movi_empty_result_description">빈 결과 캐릭터</string>
+    <string name="movi_wordmark_on_dark_description">어두운 배경용 Movi 워드마크</string>
+    <string name="movi_app_icon_description">Movi 앱 아이콘</string>
+</resources>

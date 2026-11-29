@@ -1,0 +1,18 @@
+<!-- 비교 아이콘 · 20dp × 20dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group android:translateX="-534" android:translateY="-228">
+        <path
+            android:pathData="M546.75 232.167H550.25C551.583 232.167 552.25 233.083 552.25 234.333V241.833C552.25 243.083 551.583 244 550.25 244H546.75C545.417 244 544.75 243.083 544.75 241.833V234.333C544.75 233.083 545.417 232.167 546.75 232.167ZM546.917 235.667H550.167V234.5H546.917V235.667ZM546.917 238.167H549.167V237H546.917V238.167Z"
+            android:fillColor="@color/movi_text"
+            android:fillType="evenOdd"
+            android:fillAlpha="0.52" />
+        <path
+            android:pathData="M537.75 232.167H541.25C542.583 232.167 543.25 233.083 543.25 234.333V241.833C543.25 243.083 542.583 244 541.25 244H537.75C536.417 244 535.75 243.083 535.75 241.833V234.333C535.75 233.083 536.417 232.167 537.75 232.167ZM537.917 235.667H541.167V234.5H537.917V235.667ZM537.917 238.167H540.167V237H537.917V238.167Z"
+            android:fillColor="@color/movi_text"
+            android:fillType="evenOdd" />
+    </group>
+</vector>

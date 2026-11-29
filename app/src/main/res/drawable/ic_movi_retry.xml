@@ -1,0 +1,25 @@
+<!-- 다시 시도 아이콘 · 20dp × 20dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group android:translateX="-342" android:translateY="-228">
+        <path
+            android:pathData="M358.333 239.5C358.184 240.888 357.585 242.189 356.63 243.206C355.674 244.223 354.412 244.9 353.037 245.136C351.661 245.372 350.246 245.152 349.006 244.511C347.766 243.87 346.77 242.842 346.167 241.583"
+            android:strokeColor="@color/movi_text"
+            android:strokeWidth="2.33333"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeAlpha="0.52" />
+        <path
+            android:pathData="M345.667 238.083C345.636 236.743 346.026 235.426 346.782 234.319C347.538 233.211 348.622 232.368 349.882 231.908C351.141 231.449 352.514 231.395 353.805 231.755C355.097 232.116 356.243 232.871 357.083 233.917"
+            android:strokeColor="@color/movi_text"
+            android:strokeWidth="2.33333"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M358.5 231.25C359 230.667 359.917 231.083 359.833 231.833L359.5 236.083C359.458 236.444 359.279 236.775 359 237.008C358.721 237.241 358.363 237.357 358 237.333L354 236.833C353.333 236.75 353.083 235.917 353.583 235.417L358.5 231.25Z"
+            android:fillColor="@color/movi_text" />
+    </group>
+</vector>
