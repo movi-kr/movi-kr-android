@@ -1,0 +1,22 @@
+<!-- 비용 아이콘 · 20dp × 20dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group android:translateX="-630" android:translateY="-228">
+        <path
+            android:pathData="M637.333 230.583H642.667C643.241 230.583 643.792 230.812 644.199 231.218C644.605 231.624 644.833 232.175 644.833 232.75V242.75H635.167V232.75C635.167 232.175 635.395 231.624 635.801 231.218C636.208 230.812 636.759 230.583 637.333 230.583Z"
+            android:fillColor="@color/movi_text"
+            android:fillAlpha="0.52" />
+        <path
+            android:pathData="M637.25 235.333H642.75M637.25 238.083H640.833"
+            android:strokeColor="@color/movi_text"
+            android:strokeWidth="1.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M635.167 241.083C636.333 241.917 636.917 242.333 638 241.583C639.5 240.667 640.417 240.667 641.667 241.583C642.833 242.333 643.417 241.917 644.833 241.083V244.25C644.833 245 644.083 245.333 643.5 245L641.5 244L639.917 245L638.083 244L636.333 244.917C635.833 245.25 635.167 244.917 635.167 244.25V241.083Z"
+            android:fillColor="@color/movi_text" />
+    </group>
+</vector>

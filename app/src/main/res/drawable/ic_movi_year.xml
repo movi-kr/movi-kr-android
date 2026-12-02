@@ -1,0 +1,22 @@
+<!-- 연식 아이콘 · 24dp × 24dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group android:translateX="-166" android:translateY="-306">
+        <path
+            android:pathData="M173.2 311.8H182.8C185.2 311.8 186.8 313.4 186.8 315.8V324C186.8 326.4 185.2 328 182.8 328H173.2C170.8 328 169.2 326.4 169.2 324V315.8C169.2 313.4 170.8 311.8 173.2 311.8Z"
+            android:fillColor="@color/movi_text"
+            android:fillAlpha="0.52" />
+        <path
+            android:pathData="M173.8 310.4V313.6M182.2 310.4V313.6"
+            android:strokeColor="@color/movi_text"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M170 316H186V317.9H170V316ZM173.7 320.4H176.1V322.8H173.7V320.4ZM178.9 320.4H181.3V322.8H178.9V320.4Z"
+            android:fillColor="@color/movi_text" />
+    </group>
+</vector>

@@ -1,0 +1,19 @@
+<!-- 필터 아이콘 · 20dp × 20dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group android:translateX="-54" android:translateY="-228">
+        <path
+            android:pathData="M57 234.25H71M57 241.75H71"
+            android:strokeColor="@color/movi_text"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeAlpha="0.52" />
+        <path
+            android:pathData="M65.25 231.75H67C67.6631 231.75 68.2989 232.013 68.7678 232.482C69.2366 232.951 69.5 233.587 69.5 234.25C69.5 234.913 69.2366 235.549 68.7678 236.018C68.2989 236.487 67.6631 236.75 67 236.75H65.25C64.587 236.75 63.9511 236.487 63.4823 236.018C63.0134 235.549 62.75 234.913 62.75 234.25C62.75 233.587 63.0134 232.951 63.4823 232.482C63.9511 232.013 64.587 231.75 65.25 231.75ZM60.9167 239.25H62.6667C63.3297 239.25 63.9656 239.513 64.4345 239.982C64.9033 240.451 65.1667 241.087 65.1667 241.75C65.1667 242.413 64.9033 243.049 64.4345 243.518C63.9656 243.987 63.3297 244.25 62.6667 244.25H60.9167C60.2536 244.25 59.6178 243.987 59.1489 243.518C58.6801 243.049 58.4167 242.413 58.4167 241.75C58.4167 241.087 58.6801 240.451 59.1489 239.982C59.6178 239.513 60.2536 239.25 60.9167 239.25Z"
+            android:fillColor="@color/movi_text" />
+    </group>
+</vector>

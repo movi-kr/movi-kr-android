@@ -1,0 +1,20 @@
+<!-- 연료 아이콘 · 24dp × 24dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group android:translateX="-382" android:translateY="-306">
+        <path
+            android:pathData="M399.4 312.9L402.3 316.1V323.5C402.3 326 398.9 326 398.9 323.5V321C398.9 319.6 398.1 318.9 396.4 318.9"
+            android:strokeColor="@color/movi_text"
+            android:strokeWidth="2.1"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeAlpha="0.52" />
+        <path
+            android:pathData="M387.9 310.1H394.1C395.7 310.1 396.9 311.3 396.9 312.9V325.8H397.3C398.1 325.8 398.7 326.4 398.7 327.2V327.7H384.8V327.2C384.8 326.4 385.4 325.8 386.2 325.8H386.3V311.9C386.3 310.9 387 310.1 387.9 310.1ZM388.9 313.2V317.4H394.3V313.2H388.9Z"
+            android:fillColor="@color/movi_text"
+            android:fillType="evenOdd" />
+    </group>
+</vector>

@@ -1,0 +1,22 @@
+<!-- 도움말 아이콘 · 20dp × 20dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <group android:translateX="-150" android:translateY="-228">
+        <path
+            android:pathData="M160 230.167C165 230.167 167.75 233.083 167.75 237.833C167.75 242.833 165.167 245.75 160 245.75C154.917 245.75 152.25 242.833 152.25 237.833C152.25 233.083 155 230.167 160 230.167Z"
+            android:fillColor="@color/movi_text"
+            android:fillAlpha="0.52" />
+        <path
+            android:pathData="M160 237.417V241.75"
+            android:strokeColor="@color/movi_text"
+            android:strokeWidth="2.25"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M160 233.25C159.691 233.25 159.394 233.373 159.175 233.592C158.956 233.811 158.833 234.107 158.833 234.417C158.833 234.726 158.956 235.023 159.175 235.242C159.394 235.46 159.691 235.583 160 235.583C160.309 235.583 160.606 235.46 160.825 235.242C161.044 235.023 161.167 234.726 161.167 234.417C161.167 234.107 161.044 233.811 160.825 233.592C160.606 233.373 160.309 233.25 160 233.25Z"
+            android:fillColor="@color/movi_text" />
+    </group>
+</vector>

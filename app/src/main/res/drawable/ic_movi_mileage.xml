@@ -1,0 +1,31 @@
+<!-- 주행거리 아이콘 · 24dp × 24dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group android:translateX="-274" android:translateY="-306">
+        <path
+            android:pathData="M280.4 326H291.6"
+            android:strokeColor="@color/movi_text"
+            android:strokeWidth="2.3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeAlpha="0.52" />
+        <path
+            android:pathData="M277.7 323.6C277.178 322.251 276.993 320.796 277.16 319.36C277.326 317.923 277.841 316.549 278.658 315.357C279.476 314.164 280.571 313.188 281.851 312.514C283.13 311.84 284.554 311.488 286 311.488C287.446 311.488 288.87 311.84 290.149 312.514C291.429 313.188 292.524 314.164 293.342 315.357C294.159 316.549 294.673 317.923 294.84 319.36C295.007 320.796 294.822 322.251 294.3 323.6"
+            android:strokeColor="@color/movi_text"
+            android:strokeWidth="2.8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M285.8 320.9L290.2 316.9"
+            android:strokeColor="@color/movi_text"
+            android:strokeWidth="2.4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M286 319.4C285.443 319.4 284.909 319.621 284.515 320.015C284.121 320.409 283.9 320.943 283.9 321.5C283.9 322.057 284.121 322.591 284.515 322.985C284.909 323.379 285.443 323.6 286 323.6C286.557 323.6 287.091 323.379 287.485 322.985C287.879 322.591 288.1 322.057 288.1 321.5C288.1 320.943 287.879 320.409 287.485 320.015C287.091 319.621 286.557 319.4 286 319.4Z"
+            android:fillColor="@color/movi_text" />
+    </group>
+</vector>
