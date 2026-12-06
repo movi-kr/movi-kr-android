@@ -1,0 +1,131 @@
+{
+  "option_matrix": [
+    {
+      "id": "uc11-ioniq",
+      "manufacturer": "현대",
+      "model": "아이오닉 5",
+      "modelCode": "NE",
+      "trim": "롱레인지 프레스티지",
+      "year": 2022,
+      "mileageKm": 46200,
+      "fuel": "전기",
+      "priceType": "CASH",
+      "priceAmountWon": 26800000,
+      "saleStatus": "ON_SALE",
+      "imagePath": "assets/hyundai-ioniq-5.jpg",
+      "verified_option_ids": [
+        "rear_camera",
+        "seat_heat"
+      ]
+    },
+    {
+      "id": "uc11-ev3",
+      "manufacturer": "기아",
+      "model": "EV3",
+      "modelCode": "SV",
+      "trim": "롱레인지 에어",
+      "year": 2025,
+      "mileageKm": 28400,
+      "fuel": "전기",
+      "priceType": "MONTHLY",
+      "priceAmountWon": 380000,
+      "saleStatus": "ON_SALE",
+      "imagePath": "assets/kia-ev3.jpg",
+      "verified_option_ids": [
+        "rear_camera"
+      ]
+    }
+  ],
+  "transfer": [
+    {
+      "id": "uc11-transfer",
+      "manufacturer": "기아",
+      "model": "EV3",
+      "modelCode": "SV",
+      "trim": "롱레인지 에어",
+      "year": 2025,
+      "mileageKm": 28400,
+      "fuel": "전기",
+      "priceType": "TRANSFER",
+      "priceAmountWon": 380000,
+      "saleStatus": "ON_SALE",
+      "imagePath": "assets/kia-ev3.jpg",
+      "verified_option_ids": [
+        "rear_camera"
+      ],
+      "transferAmountWon": 0
+    }
+  ],
+  "unknown": [
+    {
+      "id": "uc11-unknown",
+      "manufacturer": "현대",
+      "model": "아이오닉 5",
+      "modelCode": "NE",
+      "trim": null,
+      "year": 2022,
+      "mileageKm": 52600,
+      "fuel": null,
+      "priceType": null,
+      "priceAmountWon": null,
+      "saleStatus": null,
+      "imagePath": null,
+      "verified_option_ids": []
+    }
+  ],
+  "page_failure": [
+    {
+      "id": "uc11-ioniq",
+      "manufacturer": "현대",
+      "model": "아이오닉 5",
+      "modelCode": "NE",
+      "trim": "롱레인지 프레스티지",
+      "year": 2022,
+      "mileageKm": 46200,
+      "fuel": "전기",
+      "priceType": "CASH",
+      "priceAmountWon": 26800000,
+      "saleStatus": "ON_SALE",
+      "imagePath": "assets/hyundai-ioniq-5.jpg",
+      "verified_option_ids": [
+        "rear_camera",
+        "seat_heat"
+      ]
+    },
+    {
+      "id": "uc11-ev3",
+      "manufacturer": "기아",
+      "model": "EV3",
+      "modelCode": "SV",
+      "trim": "롱레인지 에어",
+      "year": 2025,
+      "mileageKm": 28400,
+      "fuel": "전기",
+      "priceType": "MONTHLY",
+      "priceAmountWon": 380000,
+      "saleStatus": "ON_SALE",
+      "imagePath": "assets/kia-ev3.jpg",
+      "verified_option_ids": [
+        "rear_camera"
+      ]
+    },
+    {
+      "id": "uc11-page-ioniq-6",
+      "manufacturer": "현대",
+      "model": "아이오닉 6",
+      "modelCode": "CE",
+      "trim": "롱레인지 프레스티지",
+      "year": 2024,
+      "mileageKm": 32500,
+      "fuel": "전기",
+      "priceType": "CASH",
+      "priceAmountWon": 31500000,
+      "saleStatus": "ON_SALE",
+      "imagePath": "assets/hyundai-ioniq-6-ce.jpg",
+      "verified_option_ids": [
+        "rear_camera",
+        "seat_heat"
+      ]
+    }
+  ]
+}

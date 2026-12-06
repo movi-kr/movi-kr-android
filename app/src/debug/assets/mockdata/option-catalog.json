@@ -1,0 +1,340 @@
+{
+  "catalog": {
+    "convenience": [
+      {
+        "option_id": "smart_key",
+        "name": "스마트키",
+        "sort_order": 1
+      },
+      {
+        "option_id": "remote_start",
+        "name": "원격 시동",
+        "sort_order": 2
+      },
+      {
+        "option_id": "digital_key",
+        "name": "디지털 키",
+        "sort_order": 3
+      },
+      {
+        "option_id": "power_tailgate",
+        "name": "전동 트렁크",
+        "sort_order": 4
+      },
+      {
+        "option_id": "heated_wheel",
+        "name": "열선 스티어링 휠",
+        "sort_order": 5
+      },
+      {
+        "option_id": "dual_climate",
+        "name": "독립 온도 조절",
+        "sort_order": 6
+      },
+      {
+        "option_id": "air_purifier",
+        "name": "공기 청정",
+        "sort_order": 7
+      },
+      {
+        "option_id": "auto_wiper",
+        "name": "자동 와이퍼",
+        "sort_order": 8
+      }
+    ],
+    "assist": [
+      {
+        "option_id": "adaptive_cruise",
+        "name": "스마트 크루즈 컨트롤",
+        "sort_order": 1
+      },
+      {
+        "option_id": "lane_follow",
+        "name": "차로 유지 보조",
+        "sort_order": 2
+      },
+      {
+        "option_id": "lane_departure",
+        "name": "차로 이탈방지 보조",
+        "sort_order": 3
+      },
+      {
+        "option_id": "highway_assist",
+        "name": "고속도로 주행 보조",
+        "sort_order": 4
+      },
+      {
+        "option_id": "front_collision",
+        "name": "전방 충돌방지 보조",
+        "sort_order": 5
+      },
+      {
+        "option_id": "blind_collision",
+        "name": "후측방 충돌방지 보조",
+        "sort_order": 6
+      },
+      {
+        "option_id": "rear_cross",
+        "name": "후방 교차 충돌방지 보조",
+        "sort_order": 7
+      },
+      {
+        "option_id": "driver_attention",
+        "name": "운전자 주의 경고",
+        "sort_order": 8
+      }
+    ],
+    "park": [
+      {
+        "option_id": "rear_camera",
+        "name": "후방 카메라",
+        "sort_order": 1
+      },
+      {
+        "option_id": "surround_view",
+        "name": "서라운드 뷰",
+        "sort_order": 2
+      },
+      {
+        "option_id": "blind_monitor",
+        "name": "후측방 모니터",
+        "sort_order": 3
+      },
+      {
+        "option_id": "front_sensor",
+        "name": "전방 주차 센서",
+        "sort_order": 4
+      },
+      {
+        "option_id": "rear_sensor",
+        "name": "후방 주차 센서",
+        "sort_order": 5
+      },
+      {
+        "option_id": "side_sensor",
+        "name": "측방 주차 센서",
+        "sort_order": 6
+      },
+      {
+        "option_id": "remote_park",
+        "name": "원격 주차 보조",
+        "sort_order": 7
+      },
+      {
+        "option_id": "parking_collision",
+        "name": "주차 충돌방지 보조",
+        "sort_order": 8
+      }
+    ],
+    "safety": [
+      {
+        "option_id": "curtain_airbag",
+        "name": "커튼 에어백",
+        "sort_order": 1
+      },
+      {
+        "option_id": "knee_airbag",
+        "name": "무릎 에어백",
+        "sort_order": 2
+      },
+      {
+        "option_id": "center_airbag",
+        "name": "센터 사이드 에어백",
+        "sort_order": 3
+      },
+      {
+        "option_id": "tpms",
+        "name": "타이어 공기압 경고",
+        "sort_order": 4
+      },
+      {
+        "option_id": "hill_start",
+        "name": "경사로 밀림 방지",
+        "sort_order": 5
+      },
+      {
+        "option_id": "multi_collision_brake",
+        "name": "다중 충돌방지 제동",
+        "sort_order": 6
+      },
+      {
+        "option_id": "isofix",
+        "name": "유아용 시트 고정 장치",
+        "sort_order": 7
+      },
+      {
+        "option_id": "safe_exit",
+        "name": "안전 하차 보조",
+        "sort_order": 8
+      }
+    ],
+    "seat": [
+      {
+        "option_id": "seat_heat",
+        "name": "열선 시트",
+        "sort_order": 1
+      },
+      {
+        "option_id": "rear_seat_heat",
+        "name": "뒷좌석 열선 시트",
+        "sort_order": 2
+      },
+      {
+        "option_id": "vent_front",
+        "name": "앞좌석 통풍 시트",
+        "sort_order": 3
+      },
+      {
+        "option_id": "vent_rear",
+        "name": "뒷좌석 통풍 시트",
+        "sort_order": 4
+      },
+      {
+        "option_id": "power_driver",
+        "name": "운전석 전동 시트",
+        "sort_order": 5
+      },
+      {
+        "option_id": "power_passenger",
+        "name": "동승석 전동 시트",
+        "sort_order": 6
+      },
+      {
+        "option_id": "seat_memory",
+        "name": "운전석 메모리 시트",
+        "sort_order": 7
+      },
+      {
+        "option_id": "relaxation",
+        "name": "릴랙션 시트",
+        "sort_order": 8
+      }
+    ],
+    "exterior": [
+      {
+        "option_id": "led_light",
+        "name": "LED 헤드램프",
+        "sort_order": 1
+      },
+      {
+        "option_id": "high_beam",
+        "name": "하이빔 보조",
+        "sort_order": 2
+      },
+      {
+        "option_id": "day_light",
+        "name": "LED 주간주행등",
+        "sort_order": 3
+      },
+      {
+        "option_id": "auto_light",
+        "name": "오토라이트",
+        "sort_order": 4
+      },
+      {
+        "option_id": "fold_mirror",
+        "name": "전동 접이식 사이드미러",
+        "sort_order": 5
+      },
+      {
+        "option_id": "heated_mirror",
+        "name": "열선 사이드미러",
+        "sort_order": 6
+      },
+      {
+        "option_id": "sunroof",
+        "name": "선루프",
+        "sort_order": 7
+      },
+      {
+        "option_id": "roof_rack",
+        "name": "루프랙",
+        "sort_order": 8
+      }
+    ],
+    "media": [
+      {
+        "option_id": "navigation",
+        "name": "내비게이션",
+        "sort_order": 1
+      },
+      {
+        "option_id": "bluetooth",
+        "name": "블루투스",
+        "sort_order": 2
+      },
+      {
+        "option_id": "carplay",
+        "name": "애플 카플레이",
+        "sort_order": 3
+      },
+      {
+        "option_id": "android_auto",
+        "name": "안드로이드 오토",
+        "sort_order": 4
+      },
+      {
+        "option_id": "wireless_charge",
+        "name": "스마트폰 무선 충전",
+        "sort_order": 5
+      },
+      {
+        "option_id": "hud",
+        "name": "헤드업 디스플레이",
+        "sort_order": 6
+      },
+      {
+        "option_id": "premium_audio",
+        "name": "프리미엄 오디오",
+        "sort_order": 7
+      },
+      {
+        "option_id": "hipass",
+        "name": "하이패스",
+        "sort_order": 8
+      }
+    ],
+    "electric": [
+      {
+        "option_id": "v2l_inside",
+        "name": "실내 V2L",
+        "sort_order": 1
+      },
+      {
+        "option_id": "v2l_outside",
+        "name": "실외 V2L",
+        "sort_order": 2
+      },
+      {
+        "option_id": "battery_heat",
+        "name": "배터리 히팅",
+        "sort_order": 3
+      },
+      {
+        "option_id": "heat_pump",
+        "name": "히트펌프",
+        "sort_order": 4
+      },
+      {
+        "option_id": "regen_paddle",
+        "name": "회생제동 패들",
+        "sort_order": 5
+      },
+      {
+        "option_id": "awd",
+        "name": "사륜구동",
+        "sort_order": 6
+      },
+      {
+        "option_id": "terrain",
+        "name": "터레인 모드",
+        "sort_order": 7
+      },
+      {
+        "option_id": "power_charge_door",
+        "name": "전동 충전구",
+        "sort_order": 8
+      }
+    ]
+  }
+}
