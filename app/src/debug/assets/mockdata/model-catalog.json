@@ -1,0 +1,25 @@
+{
+  "manufacturerLookup": "FAIL_ONCE",
+  "manufacturersWithoutModels": ["쉐보레"],
+  "models": [
+    {
+      "manufacturer": "현대",
+      "model": "투싼"
+    },
+    {
+      "manufacturer": "현대",
+      "model": "싼타페",
+      "yearLookup": "UNAVAILABLE"
+    },
+    {
+      "manufacturer": "현대",
+      "model": "베뉴",
+      "listingLookup": "FAIL_ONCE"
+    },
+    {
+      "manufacturer": "현대",
+      "model": "캐스퍼",
+      "nextPageLookup": "FAIL_ONCE"
+    }
+  ]
+}
