@@ -5,10 +5,20 @@
     <color name="movi_text">#F7F7FC</color>
     <color name="movi_secondary">#D9DBE6</color>
     <color name="movi_border">#3B3D49</color>
+    <color name="movi_control_border">#9498AA</color>
     <color name="movi_action">#BFBEFF</color>
+    <color name="movi_action_text">#C7C7FF</color>
+    <color name="movi_sale_surface">#2D4236</color>
+    <color name="movi_sale_text">#A5DBBA</color>
+    <color name="movi_error">#FFB5BD</color>
+    <color name="movi_disabled_surface">#373942</color>
+    <color name="movi_disabled_text">#ACAEBB</color>
     <color name="movi_on_action">#242056</color>
     <color name="movi_selection">#3A3959</color>
     <color name="movi_focus">#D1C8FF</color>
     <color name="movi_shade">#11151F</color>
     <color name="movi_glass">#D122242C</color>
+    <color name="movi_nav_smoke">#D11D1D23</color>
+    <color name="movi_nav_rim">#52FFFFFF</color>
+    <dimen name="movi_nav_elevation">0dp</dimen>
 </resources>

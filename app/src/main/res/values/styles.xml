@@ -1,18 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="TextAppearance.Movi.Title" parent="">
+    <style name="TextAppearance.Movi" parent="">
+        <item name="android:fontFamily">@font/pretendard_variable</item>
         <item name="android:textColor">@color/movi_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="TextAppearance.Movi.Title" parent="TextAppearance.Movi">
         <item name="android:textSize">24sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.01</item>
     </style>
-    <style name="TextAppearance.Movi.SectionTitle" parent="">
-        <item name="android:textColor">@color/movi_secondary</item>
+
+    <style name="TextAppearance.Movi.SectionTitle" parent="TextAppearance.Movi">
+        <item name="android:textSize">17sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.Movi.VehicleName" parent="TextAppearance.Movi">
+        <item name="android:textSize">18sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.Movi.ItemTitle" parent="TextAppearance.Movi">
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.Movi.Price" parent="TextAppearance.Movi">
+        <item name="android:textSize">22sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.Movi.Body" parent="TextAppearance.Movi">
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.Movi.Label" parent="TextAppearance.Movi">
         <item name="android:textSize">14sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
     </style>
-    <style name="TextAppearance.Movi.Label" parent="">
-        <item name="android:textColor">@color/movi_text</item>
+
+    <style name="TextAppearance.Movi.Supporting" parent="TextAppearance.Movi">
         <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.Movi.Caption" parent="TextAppearance.Movi">
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.Movi.Detail" parent="TextAppearance.Movi">
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0</item>
     </style>
 
     <style name="Widget.Movi.BottomTab" parent="">

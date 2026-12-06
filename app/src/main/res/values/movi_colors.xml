@@ -5,12 +5,22 @@
     <color name="movi_text">#20212C</color>
     <color name="movi_secondary">#4C5062</color>
     <color name="movi_border">#DCE0E9</color>
+    <color name="movi_control_border">#85899A</color>
     <color name="movi_action">#4E52B2</color>
+    <color name="movi_action_text">#4448A2</color>
+    <color name="movi_sale_surface">#E2F3E8</color>
+    <color name="movi_sale_text">#226548</color>
+    <color name="movi_error">#A13A48</color>
+    <color name="movi_disabled_surface">#E4E5EA</color>
+    <color name="movi_disabled_text">#6E7180</color>
     <color name="movi_on_action">#FFFFFF</color>
     <color name="movi_selection">#E5E5FF</color>
     <color name="movi_focus">#5B50CB</color>
     <color name="movi_shade">#11151F</color>
     <color name="movi_glass">#C922242C</color>
     <color name="movi_nav_selection">#38FFFFFF</color>
+    <color name="movi_nav_smoke">#C9212127</color>
+    <color name="movi_nav_rim">#8FFFFFFF</color>
+    <dimen name="movi_nav_elevation">6dp</dimen>
     <color name="movi_brand_dark_surface">#183C35</color>
 </resources>

@@ -36,6 +36,8 @@ public class BottomBarView extends FrameLayout {
 
     public BottomBarView(Context context, AttributeSet attrs) {
         super(context, attrs);
+        setBackgroundResource(R.drawable.movi_bottom_bar);
+        setElevation(getResources().getDimension(R.dimen.movi_nav_elevation));
         LayoutInflater.from(context).inflate(R.layout.view_bottom_bar, this, true);
         for (Tab tab : Tab.values()) {
             findViewById(tab.buttonId).setOnClickListener(view -> {

@@ -5,22 +5,10 @@
     android:layout_height="match_parent"
     android:background="@color/movi_canvas">
 
-    <ScrollView
-        android:id="@+id/gallery_scroll"
+    <FrameLayout
+        android:id="@+id/tab_content"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:fillViewport="true"
-        android:paddingStart="@dimen/movi_space_16"
-        android:paddingEnd="@dimen/movi_space_16"
-        android:paddingBottom="88dp">
-
-        <LinearLayout
-            android:id="@+id/icon_gallery"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical" />
-    </ScrollView>
+        android:layout_height="match_parent" />
 
     <com.example.movi.ui.components.BottomBarView
         android:id="@+id/bottom_bar"
