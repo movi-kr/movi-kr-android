@@ -6,6 +6,8 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.view.Gravity;
+import android.view.animation.Interpolator;
+import android.view.animation.PathInterpolator;
 import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
@@ -14,6 +16,8 @@ import androidx.core.widget.TextViewCompat;
 import com.example.movi.R;
 
 public final class MoviViews {
+    public static final Interpolator SELECTION_EASE = new PathInterpolator(0.22f, 0.72f, 0.24f, 1f);
+
     private MoviViews() {}
 
     public enum TextRole {
@@ -71,6 +75,11 @@ public final class MoviViews {
         shape.setCornerRadius(dp(context, corner));
         if (stroke != 0) shape.setStroke(dp(context, 1), stroke);
         return shape;
+    }
+
+    public static RippleDrawable selectableSurface(Context context, int color, int corner, int stroke) {
+        int ripple = (color(context, R.color.movi_text) & 0x00FFFFFF) | 0x24000000;
+        return new RippleDrawable(ColorStateList.valueOf(ripple), surface(context, color, corner, stroke), null);
     }
 
     public static TextView chip(Context context, String label, int icon, boolean action) {

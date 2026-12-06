@@ -1,14 +1,20 @@
 package com.example.movi.listing;
 
 import android.content.Context;
+import android.animation.ValueAnimator;
+import android.animation.ArgbEvaluator;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.StateListDrawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
 import android.text.InputType;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.text.TextUtils;
 import android.view.View;
 import android.view.Gravity;
+import android.view.animation.PathInterpolator;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
@@ -31,6 +37,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 final class PurchaseConditionsForm {
+    private static final PathInterpolator FUEL_SELECTION_EASE = new PathInterpolator(0.42f, 0f, 0.28f, 1f);
 
     private final Context context;
     private final ListingRepository.Query draft;
@@ -40,7 +47,11 @@ final class PurchaseConditionsForm {
     private final TextView optionCount;
     private final TextView mileageError, priceError;
     private String purchaseFuel;
-    private final List<TextView> fuelChips = new ArrayList<>();
+    private final List<FrameLayout> fuelChips = new ArrayList<>();
+    private final ArgbEvaluator fuelColors = new ArgbEvaluator();
+    private float[] fuelProgress;
+    private Drawable[] fuelChecks;
+    private ValueAnimator fuelTransition;
 
     PurchaseConditionsForm(Context context, ListingRepository.Query query) {
         this.context = context;
@@ -52,7 +63,7 @@ final class PurchaseConditionsForm {
         form.setPadding(padding, 0, padding, padding);
 
         addFuelChips();
-        addLabel("누적 주행거리", TextRole.LABEL, 18);
+        addLabel("누적 주행거리", TextRole.LABEL, 20);
         minMileage = addNumber("최소 주행거리 (km)", draft.minMileage, false);
         maxMileage = addNumber("최대 주행거리 (km)", draft.maxMileage, false);
         mileageError = pair(minMileage, maxMileage, "km");
@@ -161,34 +172,42 @@ final class PurchaseConditionsForm {
         LinearLayout heading = new LinearLayout(context);
         heading.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams headingParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, MoviViews.dp(context, 24));
-        headingParams.topMargin = MoviViews.dp(context, 18);
+                LinearLayout.LayoutParams.MATCH_PARENT, MoviViews.dp(context, 44));
+        headingParams.topMargin = MoviViews.dp(context, 8);
         form.addView(heading, headingParams);
         TextView headingLabel = MoviViews.text(context, "차량 연료", TextRole.SECTION_TITLE,
                 MoviViews.color(context, R.color.movi_text));
         heading.addView(headingLabel, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         TextView clear = MoviViews.text(context, "전체 해제", TextRole.SUPPORTING,
                 MoviViews.color(context, R.color.movi_action_text));
+        clear.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         clear.setOnClickListener(view -> {
-            purchaseFuel = "";
-            bindFuelChips();
+            selectFuel("");
         });
-        heading.addView(clear);
+        heading.addView(clear, new LinearLayout.LayoutParams(MoviViews.dp(context, 80), MoviViews.dp(context, 44)));
         List<String> fuels = Arrays.asList("", "가솔린", "디젤", "하이브리드", "전기", "LPG");
         for (int start = 0; start < fuels.size(); start += 3) {
             LinearLayout row = new LinearLayout(context);
             LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, MoviViews.dp(context, 44));
-            rowParams.topMargin = MoviViews.dp(context, start == 0 ? 18 : 8);
+            rowParams.topMargin = MoviViews.dp(context, 8);
             form.addView(row, rowParams);
             for (int i = start; i < start + 3; i++) {
                 String value = fuels.get(i);
-                TextView chip = MoviViews.chip(context, value.isEmpty() ? "전체"
+                TextView label = MoviViews.chip(context, value.isEmpty() ? "전체"
                         : "가솔린".equals(value) ? "휘발유" : value, 0, true);
+                label.setBackground(null);
+                label.setPadding(0, 0, 0, 0);
+                label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                FrameLayout chip = new FrameLayout(context);
+                chip.setContentDescription(label.getText());
+                chip.addView(label, new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+                int inset = MoviViews.dp(context, 12);
+                chip.setPaddingRelative(inset, 0, inset, 0);
                 chip.setTag(value);
                 chip.setOnClickListener(view -> {
-                    purchaseFuel = value;
-                    bindFuelChips();
+                    selectFuel(value);
                 });
                 LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0,
                         LinearLayout.LayoutParams.MATCH_PARENT, 1);
@@ -197,20 +216,72 @@ final class PurchaseConditionsForm {
                 fuelChips.add(chip);
             }
         }
-        bindFuelChips();
+        fuelProgress = new float[fuelChips.size()];
+        fuelChecks = new Drawable[fuelChips.size()];
+        bindFuelChips(false);
     }
 
-    private void bindFuelChips() {
-        for (TextView chip : fuelChips) {
-            boolean selected = chip.getTag().equals(purchaseFuel);
-            chip.setSelected(selected);
-            chip.setTextColor(MoviViews.color(context, selected ? R.color.movi_action_text : R.color.movi_secondary));
-            chip.setCompoundDrawablesRelativeWithIntrinsicBounds(selected ? R.drawable.ic_movi_check : 0, 0, 0, 0);
-            chip.setCompoundDrawablePadding(MoviViews.dp(context, 4));
-            chip.setBackground(MoviViews.surface(context,
-                    MoviViews.color(context, selected ? R.color.movi_selection : R.color.movi_card), 22,
-                    MoviViews.color(context, selected ? R.color.movi_action : R.color.movi_border)));
+    private void bindFuelChips(boolean animate) {
+        if (fuelTransition != null) {
+            fuelTransition.cancel();
+            fuelTransition = null;
         }
+        float[] start = fuelProgress.clone();
+        float[] target = new float[fuelProgress.length];
+        for (int i = 0; i < fuelChips.size(); i++) {
+            FrameLayout chip = fuelChips.get(i);
+            boolean selected = chip.getTag().equals(purchaseFuel);
+            target[i] = selected ? 1f : 0f;
+            chip.setSelected(selected);
+            if (!animate) {
+                RippleDrawable background = MoviViews.selectableSurface(context,
+                        MoviViews.color(context, R.color.movi_card), 22, MoviViews.color(context, R.color.movi_border));
+                int ripple = (MoviViews.color(context, R.color.movi_text) & 0x00FFFFFF) | 0x0C000000;
+                background.setColor(ColorStateList.valueOf(ripple));
+                chip.setBackground(background);
+                fuelChecks[i] = context.getDrawable(R.drawable.ic_movi_check).mutate();
+            }
+        }
+        if (!animate || !ValueAnimator.areAnimatorsEnabled()) {
+            updateFuelColors(start, target, 1f);
+            return;
+        }
+        fuelTransition = ValueAnimator.ofFloat(0f, 1f);
+        fuelTransition.setDuration(340);
+        fuelTransition.setInterpolator(FUEL_SELECTION_EASE);
+        fuelTransition.addUpdateListener(animation ->
+                updateFuelColors(start, target, (float) animation.getAnimatedValue()));
+        fuelTransition.start();
+    }
+
+    private void updateFuelColors(float[] start, float[] target, float progress) {
+        for (int i = 0; i < fuelChips.size(); i++) {
+            fuelProgress[i] = start[i] + (target[i] - start[i]) * progress;
+            FrameLayout chip = fuelChips.get(i);
+            TextView label = (TextView) chip.getChildAt(0);
+            RippleDrawable background = (RippleDrawable) chip.getBackground();
+            GradientDrawable surface = (GradientDrawable) background.getDrawable(0);
+            surface.setColor(fuelColor(fuelProgress[i], R.color.movi_card, R.color.movi_selection));
+            surface.setStroke(MoviViews.dp(context, 1),
+                    fuelColor(fuelProgress[i], R.color.movi_border, R.color.movi_action_text));
+            label.setTextColor(fuelColor(fuelProgress[i], R.color.movi_secondary, R.color.movi_action_text));
+            Drawable check = fuelChecks[i];
+            int width = Math.round(check.getIntrinsicWidth() * fuelProgress[i]);
+            check.setAlpha(Math.round(255 * fuelProgress[i]));
+            check.setBounds(0, 0, width, check.getIntrinsicHeight());
+            label.setCompoundDrawablePadding(Math.round(MoviViews.dp(context, 4) * fuelProgress[i]));
+            label.setCompoundDrawablesRelative(width == 0 ? null : check, null, null, null);
+        }
+    }
+
+    private int fuelColor(float progress, int unselected, int selected) {
+        return (int) fuelColors.evaluate(progress, MoviViews.color(context, unselected), MoviViews.color(context, selected));
+    }
+
+    private void selectFuel(String value) {
+        if (value.equals(purchaseFuel)) return;
+        purchaseFuel = value;
+        bindFuelChips(true);
     }
 
     private TextView pair(EditText minimum, EditText maximum, String units) {

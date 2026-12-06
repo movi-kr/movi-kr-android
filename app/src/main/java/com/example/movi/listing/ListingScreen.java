@@ -365,12 +365,6 @@ public final class ListingScreen extends FrameLayout {
     private void updateChips() {
         Context context = getContext();
         chips.removeAllViews();
-        if (!query.keyword.isEmpty()) {
-            TextView keywordChip = chip(context, "검색어 · " + query.keyword, 0, true);
-            keywordChip.setOnClickListener(view -> editKeyword.run());
-            addChip(keywordChip);
-            return;
-        }
         if (!emptyHeader) {
             TextView filter = chip(context, "조건", R.drawable.ic_movi_filter, true);
             filter.setEnabled(dataset != null);
@@ -381,6 +375,12 @@ public final class ListingScreen extends FrameLayout {
             LinearLayout.LayoutParams separator = new LinearLayout.LayoutParams(dp(context, 1), dp(context, 17));
             separator.setMarginEnd(dp(context, 8));
             chips.addView(divider, separator);
+        }
+        boolean showKeyword = !query.keyword.isEmpty() && !query.keyword.equals(query.model);
+        if (showKeyword) {
+            TextView keywordChip = chip(context, "검색어 · " + query.keyword, 0, true);
+            keywordChip.setOnClickListener(view -> editKeyword.run());
+            addChip(keywordChip);
         }
         List<String> applied = new ArrayList<>();
         String make = emptyHeader && !query.model.isEmpty() ? "" : query.manufacturer;
@@ -401,7 +401,7 @@ public final class ListingScreen extends FrameLayout {
         if (!query.options.isEmpty()) {
             applied.add(dataset == null ? "옵션 " + query.options.size() + "개" : dataset.optionSummary(query.options));
         }
-        if (applied.isEmpty()) applied.add("전체 매물");
+        if (applied.isEmpty() && !showKeyword) applied.add("전체 매물");
         for (String label : applied) {
             TextView selected = chip(context, label, 0, false);
             if (emptyHeader || "전체 매물".equals(label)) {

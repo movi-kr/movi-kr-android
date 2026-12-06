@@ -128,6 +128,17 @@ public final class ListingRepository {
                     || minMileage >= 0 || maxMileage >= 0 || !options.isEmpty();
         }
 
+        void copyPurchaseConditionsFrom(Query source) {
+            fuel = source.fuel;
+            priceType = source.priceType;
+            minPrice = source.minPrice;
+            maxPrice = source.maxPrice;
+            minMileage = source.minMileage;
+            maxMileage = source.maxMileage;
+            options.clear();
+            options.addAll(source.options);
+        }
+
         public static Query restore(Bundle state) {
             Query query = new Query();
             if (state == null) return query;
@@ -204,6 +215,22 @@ public final class ListingRepository {
             return false;
         }
 
+        List<ModelSuggestion> suggestModels(String keyword) {
+            String value = normalizeKeyword(keyword);
+            if (value.isEmpty()) return Collections.emptyList();
+            Map<String, ModelSuggestion> matches = new LinkedHashMap<>();
+            for (Listing listing : listings) {
+                if (!normalizeKeyword(listing.model).startsWith(value)
+                        && !normalizeKeyword(listing.title()).startsWith(value)
+                        && !normalizeKeyword(listing.manufacturer).startsWith(value)) continue;
+                String key = listing.title() + "/" + listing.modelCode;
+                ModelSuggestion suggestion = matches.get(key);
+                if (suggestion == null) matches.put(key, new ModelSuggestion(listing));
+                else suggestion.include(listing);
+            }
+            return new ArrayList<>(matches.values());
+        }
+
         CatalogModel catalogModel(String make, String model) {
             for (CatalogModel entry : catalogModels) {
                 if ((make == null || make.isEmpty() || entry.manufacturer.equals(make)) && entry.model.equals(model)) {
@@ -230,6 +257,21 @@ public final class ListingRepository {
             if (names.isEmpty()) return "옵션 " + ids.size() + "개";
             if (names.size() <= 2) return String.join(" · ", names);
             return names.get(0) + " 외 " + (names.size() - 1) + "개";
+        }
+    }
+
+    static final class ModelSuggestion {
+        final Listing listing;
+        int firstYear, lastYear;
+
+        ModelSuggestion(Listing listing) {
+            this.listing = listing;
+            firstYear = lastYear = listing.year;
+        }
+
+        void include(Listing item) {
+            firstYear = Math.min(firstYear, item.year);
+            lastYear = Math.max(lastYear, item.year);
         }
     }
 

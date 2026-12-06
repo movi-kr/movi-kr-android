@@ -26,6 +26,9 @@ import com.example.movi.ui.components.MoviViews.TextRole;
 import com.example.movi.ui.components.LookupNoticeView;
 import com.example.movi.ui.components.SkeletonView;
 
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -56,7 +59,6 @@ public final class SearchFlow extends FrameLayout {
     private Page page = Page.START;
     private String draftMake = "", draftModel = "", keyword = "";
     private int version;
-    private Runnable pendingKeyword;
     private EditText keywordInput;
     private View purchasePanel;
     private OptionPickerView optionsPanel;
@@ -308,6 +310,18 @@ public final class SearchFlow extends FrameLayout {
         ImageButton clear = iconButton(R.drawable.ic_movi_clear, "검색어 지우기", () -> input.setText(""));
         bar.addView(clear, new LinearLayout.LayoutParams(dp(context, 44), LayoutParams.MATCH_PARENT));
         clear.setVisibility(keyword.isEmpty() ? INVISIBLE : VISIBLE);
+        ScrollView suggestions = scroll();
+        layout.addView(suggestions, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, 0, 1));
+        LinearLayout rows = column();
+        rows.setPadding(dp(context, 24), dp(context, 12), dp(context, 24), 0);
+        suggestions.addView(rows);
+        suggestions.setPadding(0, 0, 0, dp(context, 84));
+        ViewCompat.setOnApplyWindowInsetsListener(suggestions, (view, insets) -> {
+            int ime = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+            int system = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom;
+            view.setPadding(0, 0, 0, Math.max(dp(context, 84), ime - system + dp(context, 12)));
+            return insets;
+        });
         input.setOnEditorActionListener((view, action, event) -> {
             if (action != EditorInfo.IME_ACTION_SEARCH) return false;
             submitKeyword();
@@ -318,25 +332,68 @@ public final class SearchFlow extends FrameLayout {
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 keyword = s.toString();
                 clear.setVisibility(keyword.isEmpty() ? INVISIBLE : VISIBLE);
-                cancelKeyword();
-                if (keyword.trim().length() >= 2) {
-                    pendingKeyword = SearchFlow.this::submitKeyword;
-                    handler.postDelayed(pendingKeyword, 850);
-                }
+                renderKeywordSuggestions(rows);
+                suggestions.scrollTo(0, 0);
             }
             @Override public void afterTextChanged(Editable value) {}
         });
         input.requestFocus();
         int request = version;
+        if (dataset != null) renderKeywordSuggestions(rows);
+        else loader.execute(() -> {
+            try {
+                ListingRepository.Dataset loaded = repository.load();
+                handler.post(() -> {
+                    if (request != version || page != Page.KEYWORD) return;
+                    dataset = loaded;
+                    renderKeywordSuggestions(rows);
+                });
+            } catch (IOException | org.json.JSONException error) {
+                handler.post(() -> {
+                    if (request == version && page == Page.KEYWORD) notice("차종 목록을 불러오지 못했어요");
+                });
+            }
+        });
         handler.postDelayed(() -> {
             if (request == version) context.getSystemService(InputMethodManager.class)
                     .showSoftInput(input, InputMethodManager.SHOW_IMPLICIT);
         }, 150);
     }
 
+    private void renderKeywordSuggestions(LinearLayout rows) {
+        rows.removeAllViews();
+        if (dataset == null || keyword.trim().isEmpty()) return;
+        Context context = getContext();
+        for (ListingRepository.ModelSuggestion suggestion : dataset.suggestModels(keyword)) {
+            ListingRepository.Listing item = suggestion.listing;
+            LinearLayout row = new LinearLayout(context);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setBackground(selectableSurface(context, color(context, R.color.movi_card), 12, 0));
+            row.setPadding(dp(context, 12), 0, dp(context, 12), 0);
+            rows.addView(row, rowParams(68, 8));
+
+            LinearLayout labels = column();
+            LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0, LayoutParams.WRAP_CONTENT, 1);
+            row.addView(labels, labelParams);
+            String name = item.modelCode.isEmpty() ? item.title() : item.title() + " (" + item.modelCode + ")";
+            labels.addView(text(context, name, TextRole.ITEM_TITLE, color(context, R.color.movi_text)));
+            String years = suggestion.firstYear == suggestion.lastYear ? suggestion.firstYear + "년식"
+                    : suggestion.firstYear + "년 ~ " + suggestion.lastYear + "년";
+            labels.addView(text(context, years, TextRole.SUPPORTING, color(context, R.color.movi_secondary)));
+            row.setOnClickListener(view -> {
+                ListingRepository.Query query = new ListingRepository.Query();
+                query.copyPurchaseConditionsFrom(confirmed);
+                query.manufacturer = item.manufacturer;
+                query.model = item.model;
+                query.modelCode = item.modelCode;
+                query.keyword = item.model;
+                showResults(query, null);
+            });
+        }
+    }
+
     private void submitKeyword() {
         if (page != Page.KEYWORD || keyword.trim().isEmpty()) return;
-        cancelKeyword();
         String value = keyword.trim();
         if (dataset != null) {
             resolveKeyword(value);
@@ -364,7 +421,7 @@ public final class SearchFlow extends FrameLayout {
             showKeywordFailure(value);
             return;
         }
-        ListingRepository.Query submitted = new ListingRepository.Query();
+        ListingRepository.Query submitted = ListingRepository.Query.restore(confirmed.save());
         submitted.keyword = value;
         showResults(submitted, null);
     }
@@ -427,6 +484,7 @@ public final class SearchFlow extends FrameLayout {
         purchasePanel = purchaseForm.purchasePage(this::closePurchase, updated -> {
             if (fromResults) {
                 if (updated.keyword.isEmpty()) confirmed = ListingRepository.Query.restore(updated.save());
+                else confirmed.copyPurchaseConditionsFrom(updated);
                 closePurchase();
                 results.applyQuery(updated);
             } else {
@@ -657,7 +715,6 @@ public final class SearchFlow extends FrameLayout {
 
     private void reset(Page next) {
         version++;
-        cancelKeyword();
         if (keywordInput != null) {
             getContext().getSystemService(InputMethodManager.class)
                     .hideSoftInputFromWindow(keywordInput.getWindowToken(), 0);
@@ -673,11 +730,6 @@ public final class SearchFlow extends FrameLayout {
         lookupNotice.clear();
         removeAllViews();
         page = next;
-    }
-
-    private void cancelKeyword() {
-        if (pendingKeyword != null) handler.removeCallbacks(pendingKeyword);
-        pendingKeyword = null;
     }
 
     private String vehicleSummary() {
