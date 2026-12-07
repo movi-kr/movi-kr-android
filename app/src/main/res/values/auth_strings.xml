@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_back">뒤로</string>
+    <string name="auth_motive">관심 매물을 저장하고 다시 확인하세요.</string>
+    <string name="auth_new_account">처음이라면 선택한 계정으로 가입해요.</string>
+    <string name="auth_kakao">카카오 로그인</string>
+    <string name="auth_google">Google 계정으로 로그인</string>
+    <string name="auth_later">나중에 로그인 할래요</string>
+    <string name="auth_signup">회원가입</string>
+    <string name="auth_consent_heading">가입 약관을 확인해 주세요</string>
+    <string name="auth_consent_hint">두 항목에 동의하면 가입할 수 있어요.</string>
+    <string name="auth_terms">이용약관 동의</string>
+    <string name="auth_privacy">개인정보 수집·이용 동의</string>
+    <string name="auth_terms_document">이용약관</string>
+    <string name="auth_privacy_document">개인정보 수집·이용</string>
+    <string name="auth_view_document">보기</string>
+    <string name="auth_open_document">%1$s 보기</string>
+    <string name="auth_document_unavailable">아직 연결된 약관 원문이 없어요.</string>
+    <string name="auth_all_accepted">필수 항목에 모두 동의했어요.</string>
+    <string name="auth_submit">동의하고 가입하기</string>
+    <string name="auth_unavailable">현재 로그인 서비스를 이용할 수 없어요.</string>
+    <string name="auth_failed">로그인하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="auth_cancelled">로그인을 취소했어요.</string>
+    <string name="auth_expired">인증 시간이 지났어요. 다시 로그인해 주세요.</string>
+    <string name="auth_network">연결을 확인하고 다시 시도해 주세요.</string>
+    <string name="auth_account_unavailable">이용할 수 없는 계정이에요.</string>
+    <string name="auth_session_expired">로그인이 만료됐어요. 다시 로그인해 주세요.</string>
+    <string name="auth_signup_failed">가입하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="auth_signup_unknown">가입 결과를 확인하지 못했어요.</string>
+</resources>

@@ -7,19 +7,18 @@ import androidx.test.espresso.NoMatchingViewException;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.example.movi.MainActivity;
-import com.example.movi.R;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.Espresso.pressBack;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.pressImeActionButton;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withHint;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
 @RunWith(AndroidJUnit4.class)
@@ -53,7 +52,8 @@ public class VehicleSearchTest {
     }
 
     private static void openKeywordSearch() {
-        onView(withId(R.id.bottom_tab_search)).perform(click());
+        onView(withText("나중에 로그인 할래요")).perform(click());
+        pressBack();
         onView(withText(SEARCH_PROMPT)).perform(click());
     }
 
