@@ -1,78 +1,19 @@
-# Movi Android
+# movi iOS
 
-Java와 XML(Android Views)로 구성된 Movi 앱입니다. 앱 모듈은 `app`입니다.
+**movi는 내 생활에 맞는 차종을 고르고, 그중 어떤 중고차 매물을 먼저 보러 갈지 결정하도록 돕는 비교 서비스입니다.** 이 저장소에서는 movi의 Android 앱을 개발합니다.
 
-## 기술 스택
+차를 고를 때는 제조사 제원표에서 연비나 차체 크기를 찾아보지만, 실제로 살 차를 고를 때는 판매처마다 다른 매물 설명과 점검 기록을 읽게 됩니다. 같은 모델에 연식과 주행거리까지 비슷해도 한쪽 가격이 더 높은 이유는 쉽게 드러나지 않습니다. movi는 이 두 결정을 이어서, 구매자가 후보 간 차이와 구매 전에 더 확인할 점을 파악할 수 있도록 기획하고 있습니다.
 
-| 구분 | 사용 기술 |
+## 어떤 결정을 돕나요?
+
+| 구매자의 질문 | movi의 비교 기준 |
 | --- | --- |
-| 언어 및 UI | Java 11, XML 기반 Android Views |
-| UI 라이브러리 | AndroidX AppCompat, ConstraintLayout, Material Components for Android |
-| 최소 지원 OS | Android 8.1 (Oreo, API 27) 이상 |
-| 컴파일 및 타깃 SDK | Android 17 (API 37) |
-| 빌드 | Gradle 9.6.0, Android Gradle Plugin 9.5.3, Kotlin DSL, 데몬 JDK 25 |
-| 테스트 | JUnit 4, AndroidX Test, Espresso |
+| 어떤 차종이 내 생활에 맞을까? | 예산과 용도가 비슷한 차종의 제원을 같은 항목으로 살펴봅니다. 장거리 이동이 잦다면 전기차의 1회 충전 주행거리와 충전 제원을, 도심 출퇴근이 주목적이라면 하이브리드의 연비와 주차 공간에 맞는 차체 크기를 비교합니다. |
+| 같은 모델 중 어떤 매물을 먼저 보러 갈까? | 차종·세대·트림이 같고 연식과 누적 주행거리가 가까운 매물을 우선 비교합니다. 후보 간에 다른 옵션이나 차량 상태를 가격과 함께 살펴봅니다. |
+| 더 비싼 매물에는 어떤 보장이 포함될까? | 구매 전 점검·진단에서 확인한 상태와 구매 후 적용되는 보증을 각각 살펴봅니다. 보증이 가격에 포함되는지, 추가 비용이 얼마인지, 어떤 부품을 언제까지 보장하는지가 판단 기준입니다. |
 
-## 개발 환경
+## 정보를 다루는 원칙
 
-1. Git과 Android Studio를 설치한 뒤, 프로젝트를 내려받을 폴더에서 아래 명령을 실행합니다.
+판매자가 보증 여부를 밝히지 않았다면 '미확인'으로 표시합니다. 보증 가입비도 확인된 금액만 구매 비용 비교에 반영합니다. 상태와 보장 정보에는 출처와 확인 시점을 남겨, 구매자가 원본을 살펴보거나 판매자에게 물어볼 수 있도록 하는 것이 목표입니다.
 
-   ```sh
-   git clone https://github.com/movi-kr/movi-kr-android.git
-   cd movi-kr-android
-   ```
-
-2. Android Studio에서 **Open**을 눌러 방금 클론한 `movi-kr-android` 폴더를 엽니다. `settings.gradle.kts`는 이 폴더 바로 아래에 있습니다.
-3. SDK Manager에서 **Android SDK Platform 37**을 설치합니다. SDK 경로를 찾지 못하면 프로젝트 폴더의 `local.properties`에 `sdk.dir`을 각자의 Android SDK 설치 경로로 설정합니다. `local.properties`는 Git에서 제외됩니다.
-4. Android Studio 상단 메뉴에서 **File > Sync Project with Gradle Files**를 선택합니다. 편집기 상단에 **Sync Now** 알림이 보이면 그 버튼을 눌러도 됩니다. 동기화가 끝나면 프로젝트 창에서 `app` 모듈을 확인합니다.
-
-프로젝트는 **Gradle Wrapper 9.6.0**과 **Gradle 데몬 JDK 25**를 사용합니다. 데몬 JDK 버전은 `gradle/gradle-daemon-jvm.properties`에 지정되어 있습니다. 앱 소스의 Java 호환 수준은 11입니다.
-
-## 빌드 및 실행
-
-`gradlew`와 `settings.gradle.kts`가 있는 프로젝트 폴더에서 디버그 APK를 빌드합니다.
-
-| 환경 | 명령 |
-| --- | --- |
-| Windows PowerShell | `.\gradlew.bat :app:assembleDebug` |
-| macOS / Linux | `./gradlew :app:assembleDebug` |
-
-APK는 `app/build/outputs/apk/debug/app-debug.apk`에 생성됩니다.
-
-### 에뮬레이터에서 실행
-
-1. Android Studio의 **Tools > Device Manager**에서 가상 기기를 만듭니다. API 37 시스템 이미지를 권장합니다.
-2. 상단 기기 목록에서 가상 기기를 선택하고 `app` 실행 구성으로 **Run**을 누릅니다.
-
-### 실제 기기에서 실행 (USB)
-
-1. Android 8.1(API 27) 이상 기기에서 **개발자 옵션 > USB 디버깅**을 켭니다.
-2. 데이터 전송이 가능한 USB 케이블로 PC에 연결하고, 휴대폰에 **USB 디버깅을 허용하시겠습니까?** 메시지가 뜨면 허용합니다.
-3. Android Studio 상단 기기 목록에서 휴대폰을 선택하고 `app` 실행 구성으로 **Run**을 누릅니다.
-
-## 디렉터리 구조
-
-```text
-.
-├── .github/                         # PR 템플릿
-├── app/
-│   └── src/
-│       ├── main/
-│       │   ├── java/com/example/movi/
-│       │   │   ├── MainActivity.java
-│       │   │   └── ui/components/    # 하단 바 등 공통 UI
-│       │   └── res/
-│       │       ├── drawable/        # 아이콘과 배경
-│       │       ├── layout/          # 화면과 컴포넌트 레이아웃
-│       │       ├── values/          # 기본 색상, 스타일, 간격, 문자열
-│       │       └── values-night/    # 다크 모드 리소스
-│       ├── test/                    # 단위 테스트
-│       └── androidTest/             # 기기에서 실행하는 테스트
-└── gradle/                          # Gradle Wrapper와 버전 카탈로그
-```
-
-## UI 리소스
-
-- 브랜드 색상은 라이트·다크 모드에 맞춰 적용됩니다.
-- 글자 스타일, 간격, 하단 탭 버튼은 공통 리소스로 관리합니다.
-- 피그마 아이콘은 벡터로 관리하며, 각 아이콘에 용도와 기본 크기를 기록했습니다.
+서비스의 기획 배경과 전체 범위는 [MOVI 워크스페이스](https://app.notion.com/p/064c3b08c78482b7a39f01f0fcff5ffb), [사업 설명](https://app.notion.com/p/427c3b08c78481dfa656fa312ce6d131), [제품 요구사항](https://app.notion.com/p/427c3b08c784818b82ece471bc7bb227)에서 확인할 수 있습니다.
