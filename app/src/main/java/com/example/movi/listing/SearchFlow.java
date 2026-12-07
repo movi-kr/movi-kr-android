@@ -470,6 +470,10 @@ public final class SearchFlow extends FrameLayout {
         body.addView(edit, rowParams(52, 16));
     }
 
+    public void openListings() {
+        showResults(new ListingRepository.Query(), null);
+    }
+
     private void showResults(ListingRepository.Query submitted, Bundle state) {
         reset(Page.RESULTS);
         Bundle initial = state == null ? new Bundle() : new Bundle(state);
