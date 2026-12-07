@@ -9,6 +9,7 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -313,7 +314,7 @@ public final class SearchFlow extends FrameLayout {
         ScrollView suggestions = scroll();
         layout.addView(suggestions, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, 0, 1));
         LinearLayout rows = column();
-        rows.setPadding(dp(context, 24), dp(context, 12), dp(context, 24), 0);
+        rows.setPadding(dp(context, 24), dp(context, 16), dp(context, 24), 0);
         suggestions.addView(rows);
         suggestions.setPadding(0, 0, 0, dp(context, 84));
         ViewCompat.setOnApplyWindowInsetsListener(suggestions, (view, insets) -> {
@@ -364,22 +365,30 @@ public final class SearchFlow extends FrameLayout {
         rows.removeAllViews();
         if (dataset == null || keyword.trim().isEmpty()) return;
         Context context = getContext();
-        for (ListingRepository.ModelSuggestion suggestion : dataset.suggestModels(keyword)) {
+        List<ListingRepository.ModelSuggestion> matches = dataset.suggestModels(keyword);
+        if (matches.isEmpty()) return;
+        TextView heading = text(context, "차량 모델", TextRole.SUPPORTING, color(context, R.color.movi_secondary));
+        heading.setPadding(dp(context, 4), 0, dp(context, 4), 0);
+        ViewCompat.setAccessibilityHeading(heading, true);
+        rows.addView(heading, rowParams(28, 0));
+        TypedValue feedback = new TypedValue();
+        context.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, feedback, true);
+        for (ListingRepository.ModelSuggestion suggestion : matches) {
             ListingRepository.Listing item = suggestion.listing;
             LinearLayout row = new LinearLayout(context);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setBackground(selectableSurface(context, color(context, R.color.movi_card), 12, 0));
-            row.setPadding(dp(context, 12), 0, dp(context, 12), 0);
-            rows.addView(row, rowParams(68, 8));
+            row.setBackgroundResource(feedback.resourceId);
+            row.setPadding(dp(context, 4), 0, dp(context, 4), 0);
+            rows.addView(row, rowParams(64, 0));
 
             LinearLayout labels = column();
             LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0, LayoutParams.WRAP_CONTENT, 1);
             row.addView(labels, labelParams);
-            String name = item.modelCode.isEmpty() ? item.title() : item.title() + " (" + item.modelCode + ")";
-            labels.addView(text(context, name, TextRole.ITEM_TITLE, color(context, R.color.movi_text)));
+            labels.addView(text(context, item.title(), TextRole.LABEL, color(context, R.color.movi_text)));
             String years = suggestion.firstYear == suggestion.lastYear ? suggestion.firstYear + "년식"
-                    : suggestion.firstYear + "년 ~ " + suggestion.lastYear + "년";
-            labels.addView(text(context, years, TextRole.SUPPORTING, color(context, R.color.movi_secondary)));
+                    : suggestion.firstYear + "~" + suggestion.lastYear + "년식";
+            labels.addView(text(context, years, TextRole.DETAIL, color(context, R.color.movi_secondary)),
+                    rowParams(LayoutParams.WRAP_CONTENT, 4));
             row.setOnClickListener(view -> {
                 ListingRepository.Query query = new ListingRepository.Query();
                 query.copyPurchaseConditionsFrom(confirmed);
