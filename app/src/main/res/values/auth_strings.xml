@@ -16,7 +16,6 @@
     <string name="auth_view_document">보기</string>
     <string name="auth_open_document">%1$s 보기</string>
     <string name="auth_document_unavailable">아직 연결된 약관 원문이 없어요.</string>
-    <string name="auth_all_accepted">필수 항목에 모두 동의했어요.</string>
     <string name="auth_submit">동의하고 가입하기</string>
     <string name="auth_unavailable">현재 로그인 서비스를 이용할 수 없어요.</string>
     <string name="auth_failed">로그인하지 못했어요. 다시 시도해 주세요.</string>

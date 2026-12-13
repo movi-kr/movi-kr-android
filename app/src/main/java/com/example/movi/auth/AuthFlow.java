@@ -2,7 +2,6 @@ package com.example.movi.auth;
 
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
-import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -10,7 +9,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.FrameLayout;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -21,17 +19,19 @@ import androidx.appcompat.widget.AppCompatCheckBox;
 import androidx.core.view.ViewCompat;
 
 import com.example.movi.R;
-import com.example.movi.ui.components.MoviViews.TextRole;
+import com.example.movi.ui.components.TopBarView;
+import com.example.movi.ui.components.ToastView;
+import com.example.movi.ui.components.Views.TextRole;
 
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 
-import static com.example.movi.ui.components.MoviViews.applyTextRole;
-import static com.example.movi.ui.components.MoviViews.color;
-import static com.example.movi.ui.components.MoviViews.dp;
-import static com.example.movi.ui.components.MoviViews.selectableSurface;
-import static com.example.movi.ui.components.MoviViews.surface;
-import static com.example.movi.ui.components.MoviViews.text;
+import static com.example.movi.ui.components.Views.applyTextRole;
+import static com.example.movi.ui.components.Views.color;
+import static com.example.movi.ui.components.Views.dp;
+import static com.example.movi.ui.components.Views.selectableSurface;
+import static com.example.movi.ui.components.Views.surface;
+import static com.example.movi.ui.components.Views.text;
 
 public final class AuthFlow extends FrameLayout {
     private enum Provider { KAKAO, GOOGLE }
@@ -42,11 +42,12 @@ public final class AuthFlow extends FrameLayout {
     private Provider signupProvider;
     private boolean termsAccepted;
     private boolean privacyAccepted;
-    private TextView notice;
+    private final ToastView notice;
 
     public AuthFlow(Context context, Runnable close, Runnable returnToListings, Bundle state, String previewCase) {
         super(context);
         this.close = close;
+        notice = new ToastView(context);
         this.returnToListings = returnToListings;
         boolean debug = (context.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
         this.previewCase = debug && previewCase != null ? previewCase : "";
@@ -86,8 +87,9 @@ public final class AuthFlow extends FrameLayout {
     }
 
     private void showEntry() {
-        LinearLayout body = page(0);
+        LinearLayout body = page();
         Context context = getContext();
+        body.setPadding(dp(context, 24), dp(context, 60), dp(context, 24), dp(context, 24));
         space(body, 138);
 
         boolean dark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
@@ -117,34 +119,38 @@ public final class AuthFlow extends FrameLayout {
     }
 
     private void showConsent() {
-        LinearLayout body = page(R.string.auth_signup);
+        LinearLayout body = page();
         Context context = getContext();
+        TextView title = centered(R.string.auth_signup, TextRole.ITEM_TITLE, R.color.movi_text);
+        TopBarView toolbar = new TopBarView(context, title, this::goBack, null);
+        LinearLayout.LayoutParams toolbarParams = row(52, 8);
+        toolbarParams.setMarginStart(-dp(context, 24));
+        toolbarParams.setMarginEnd(-dp(context, 24));
+        body.addView(toolbar, toolbarParams);
+
         TextView heading = label(R.string.auth_consent_heading, TextRole.TITLE, R.color.movi_text);
         ViewCompat.setAccessibilityHeading(heading, true);
         body.addView(heading, row(WRAP_CONTENT, 48));
         body.addView(label(R.string.auth_consent_hint, TextRole.BODY, R.color.movi_secondary), row(WRAP_CONTENT, 16));
 
-        TextView status = label(R.string.auth_all_accepted, TextRole.SUPPORTING, R.color.movi_secondary);
-        status.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
         TextView submit = centered(R.string.auth_submit, TextRole.LABEL, R.color.movi_on_action);
         submit.setOnClickListener(view -> submitSignup());
-        Runnable update = () -> updateConsent(status, submit);
+        Runnable update = () -> updateConsent(submit);
 
         addConsentRow(body, R.string.auth_terms, R.string.auth_terms_document, false, 42, update);
         View divider = new View(context);
         divider.setBackgroundColor(color(context, R.color.movi_border));
         body.addView(divider, row(1, 0));
         addConsentRow(body, R.string.auth_privacy, R.string.auth_privacy_document, true, 0, update);
-        body.addView(status, row(WRAP_CONTENT, 8));
         space(body, 323);
         body.addView(submit, row(52, 0));
         body.setPadding(dp(context, 24), 0, dp(context, 24), dp(context, 20));
         update.run();
     }
 
-    private LinearLayout page(int title) {
+    private LinearLayout page() {
+        notice.clear();
         removeAllViews();
-        notice = null;
         Context context = getContext();
         ScrollView scroll = new ScrollView(context);
         scroll.setFillViewport(true);
@@ -153,30 +159,8 @@ public final class AuthFlow extends FrameLayout {
 
         LinearLayout body = new LinearLayout(context);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(dp(context, 24), 0, dp(context, 24), dp(context, 24));
         body.setClipToPadding(false);
         scroll.addView(body, new ScrollView.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
-
-        FrameLayout toolbar = new FrameLayout(context);
-        LinearLayout.LayoutParams toolbarParams = row(52, 8);
-        toolbarParams.setMarginStart(-dp(context, 12));
-        toolbarParams.setMarginEnd(-dp(context, 12));
-        body.addView(toolbar, toolbarParams);
-        if (title != 0) {
-            toolbar.addView(centered(title, TextRole.ITEM_TITLE, R.color.movi_text), new LayoutParams(MATCH_PARENT, MATCH_PARENT));
-        }
-        ImageButton back = new ImageButton(context);
-        back.setImageResource(R.drawable.ic_movi_back);
-        back.setScaleType(ImageView.ScaleType.CENTER);
-        back.setImageTintList(ColorStateList.valueOf(color(context, R.color.movi_text)));
-        back.setContentDescription(getResources().getString(R.string.auth_back));
-        boolean dark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                == Configuration.UI_MODE_NIGHT_YES;
-        back.setBackground(selectableSurface(context, color(context, dark ? R.color.movi_subtle : R.color.movi_canvas),
-                22, color(context, R.color.movi_border)));
-        back.setOnClickListener(view -> goBack());
-        toolbar.addView(back, new LayoutParams(dp(context, 44), dp(context, 44),
-                Gravity.START | Gravity.CENTER_VERTICAL));
         return body;
     }
 
@@ -203,12 +187,13 @@ public final class AuthFlow extends FrameLayout {
         body.addView(line, row(67, margin));
 
         CheckBox check = new AppCompatCheckBox(context);
+        check.setBackground(null);
         check.setText(getResources().getText(labelId));
         applyTextRole(check, TextRole.LABEL);
         check.setTextColor(color(context, R.color.movi_text));
-        check.setCompoundDrawablePadding(dp(context, 4));
-        check.setButtonTintList(new ColorStateList(new int[][]{{android.R.attr.state_checked}, {}},
-                new int[]{color(context, R.color.movi_action_text), color(context, R.color.movi_control_border)}));
+        check.setButtonDrawable(null);
+        check.setCompoundDrawablePadding(dp(context, 8));
+        check.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.auth_checkbox, 0, 0, 0);
         check.setChecked(privacy ? privacyAccepted : termsAccepted);
         check.setOnCheckedChangeListener((button, checked) -> {
             if (privacy) privacyAccepted = checked;
@@ -275,10 +260,9 @@ public final class AuthFlow extends FrameLayout {
         }
     }
 
-    private void updateConsent(TextView status, TextView submit) {
+    private void updateConsent(TextView submit) {
         boolean accepted = termsAccepted && privacyAccepted;
         Context context = getContext();
-        status.setVisibility(accepted ? VISIBLE : INVISIBLE);
         submit.setEnabled(accepted);
         submit.setTextColor(color(context, accepted ? R.color.movi_on_action : R.color.movi_disabled_text));
         int fill = color(context, accepted ? R.color.movi_action : R.color.movi_disabled_surface);
@@ -286,22 +270,8 @@ public final class AuthFlow extends FrameLayout {
     }
 
     private void showNotice(int message) {
-        if (notice != null) removeView(notice);
-        Context context = getContext();
-        TextView current = centered(message, TextRole.CAPTION, R.color.movi_canvas);
-        current.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
-        current.setMinHeight(dp(context, 40));
-        current.setPadding(dp(context, 12), dp(context, 8), dp(context, 12), dp(context, 8));
-        current.setBackground(surface(context, color(context, R.color.movi_text), 20, 0));
-        LayoutParams params = new LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-        params.setMargins(dp(context, 24), 0, dp(context, 24), dp(context, 84));
-        notice = current;
-        addView(current, params);
-        postDelayed(() -> {
-            if (notice != current) return;
-            removeView(current);
-            notice = null;
-        }, 3000);
+        if (notice.getParent() == null) addView(notice, notice.bottomLayout(24));
+        notice.show(getResources().getText(message), 0);
     }
 
     private TextView label(int stringId, TextRole role, int textColor) {
