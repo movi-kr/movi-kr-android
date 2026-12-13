@@ -23,8 +23,9 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.example.movi.R;
-import com.example.movi.ui.components.MoviViews.TextRole;
-import com.example.movi.ui.components.LookupNoticeView;
+import com.example.movi.ui.components.TopBarView;
+import com.example.movi.ui.components.Views.TextRole;
+import com.example.movi.ui.components.ToastView;
 import com.example.movi.ui.components.SkeletonView;
 
 import androidx.core.view.ViewCompat;
@@ -42,7 +43,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
-import static com.example.movi.ui.components.MoviViews.*;
+import static com.example.movi.ui.components.Views.*;
 
 public final class SearchFlow extends FrameLayout {
     private enum Page { START, KEYWORD, KEYWORD_EMPTY, MANUFACTURER, MODEL, YEAR, PURCHASE, OPTIONS, RESULTS }
@@ -51,7 +52,7 @@ public final class SearchFlow extends FrameLayout {
     private final ExecutorService loader = Executors.newSingleThreadExecutor();
     private final ListingRepository repository;
     private final SearchFaults faults;
-    private final LookupNoticeView lookupNotice;
+    private final ToastView lookupNotice;
     private final Runnable exit;
     private ListingRepository.Dataset dataset;
     private ListingRepository.Query confirmed;
@@ -69,7 +70,7 @@ public final class SearchFlow extends FrameLayout {
         super(context);
         this.exit = exit;
         this.faults = faults;
-        lookupNotice = new LookupNoticeView(context);
+        lookupNotice = new ToastView(context);
         repository = new ListingRepository(context.getAssets());
         confirmed = ListingRepository.Query.restore(state == null ? null : state.getBundle("confirmed"));
         if (state != null) {
@@ -765,25 +766,8 @@ public final class SearchFlow extends FrameLayout {
 
     private View toolbar(String title, boolean close) {
         Context context = getContext();
-        FrameLayout bar = new FrameLayout(context);
-        ImageButton back = iconButton(R.drawable.ic_movi_back, "뒤로", this::goBack);
-        FrameLayout.LayoutParams backParams = new FrameLayout.LayoutParams(
-                dp(context, 44), dp(context, 44), Gravity.START | Gravity.CENTER_VERTICAL);
-        backParams.setMarginStart(dp(context, 12));
-        bar.addView(back, backParams);
         TextView heading = text(context, title, TextRole.SECTION_TITLE, color(context, R.color.movi_text));
-        FrameLayout.LayoutParams titleParams = new FrameLayout.LayoutParams(
-                LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.START | Gravity.CENTER_VERTICAL);
-        titleParams.setMarginStart(dp(context, 64));
-        bar.addView(heading, titleParams);
-        if (close) {
-            ImageButton button = iconButton(R.drawable.ic_movi_close, "닫기", this::showStart);
-            FrameLayout.LayoutParams closeParams = new FrameLayout.LayoutParams(
-                    dp(context, 44), dp(context, 44), Gravity.END | Gravity.CENTER_VERTICAL);
-            closeParams.setMarginEnd(dp(context, 12));
-            bar.addView(button, closeParams);
-        }
-        return bar;
+        return new TopBarView(context, heading, this::goBack, close ? this::showStart : null);
     }
 
     private View actionRow(int icon, String title, String caption, Runnable action) {
@@ -833,8 +817,8 @@ public final class SearchFlow extends FrameLayout {
     }
 
     private void notice(String message) {
-        if (lookupNotice.getParent() == null) addView(lookupNotice, lookupNotice.aboveBottomBar());
-        lookupNotice.show(message, false);
+        if (lookupNotice.getParent() == null) addView(lookupNotice, lookupNotice.bottomLayout(16));
+        lookupNotice.show(message, 0);
     }
 
     private TextView primaryButton(String title) {

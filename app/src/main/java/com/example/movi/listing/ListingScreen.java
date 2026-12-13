@@ -1,7 +1,6 @@
 package com.example.movi.listing;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.InsetDrawable;
@@ -13,19 +12,18 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import androidx.core.view.ViewCompat;
 
 import com.example.movi.R;
-import com.example.movi.ui.components.MoviViews.TextRole;
+import com.example.movi.ui.components.TopBarView;
+import com.example.movi.ui.components.Views.TextRole;
 import com.example.movi.ui.components.ListingCardView;
-import com.example.movi.ui.components.LookupNoticeView;
+import com.example.movi.ui.components.ToastView;
 import com.example.movi.ui.components.SkeletonView;
 
 import java.io.IOException;
@@ -40,7 +38,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
-import static com.example.movi.ui.components.MoviViews.*;
+import static com.example.movi.ui.components.Views.*;
 
 public final class ListingScreen extends FrameLayout {
     private static final int PAGE_SIZE = 16;
@@ -61,7 +59,7 @@ public final class ListingScreen extends FrameLayout {
     private final View headerDivider;
     private final ScrollView scroll;
     private final LinearLayout cards;
-    private final LookupNoticeView pageNotice;
+    private final ToastView pageNotice;
     private ListingRepository.Dataset dataset;
     private ListingRepository.Query query;
     private List<ListingRepository.Listing> matches = Collections.emptyList();
@@ -93,24 +91,10 @@ public final class ListingScreen extends FrameLayout {
         layout.setOrientation(LinearLayout.VERTICAL);
         addView(layout, new FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
-        FrameLayout navigation = new FrameLayout(context);
-        navigation.setPadding(dp(context, 12), 0, dp(context, 12), 0);
-        layout.addView(navigation, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, dp(context, 60)));
         count = text(context, "매물 리스트", TextRole.ITEM_TITLE, color(context, R.color.movi_text));
         count.setTranslationY(dp(context, 2));
-        ViewCompat.setAccessibilityHeading(count, true);
-        navigation.addView(count, new FrameLayout.LayoutParams(LayoutParams.WRAP_CONTENT,
-                LayoutParams.WRAP_CONTENT, Gravity.CENTER));
-
-        ImageButton backButton = new ImageButton(context);
-        backButton.setImageResource(R.drawable.ic_movi_back);
-        backButton.setImageTintList(ColorStateList.valueOf(color(context, R.color.movi_text)));
-        backButton.setBackgroundResource(android.R.drawable.list_selector_background);
-        backButton.setContentDescription("뒤로");
-        backButton.setOnClickListener(view -> back.run());
-        navigation.addView(backButton, new FrameLayout.LayoutParams(dp(context, 44),
-                dp(context, 44), Gravity.START | Gravity.CENTER_VERTICAL));
-
+        TopBarView navigation = new TopBarView(context, count, back, null);
+        layout.addView(navigation, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, dp(context, 60)));
         chipScroll = new HorizontalScrollView(context);
         chipScroll.setHorizontalScrollBarEnabled(false);
         layout.addView(chipScroll, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, dp(context, 48)));
@@ -141,8 +125,8 @@ public final class ListingScreen extends FrameLayout {
             if (y > oldY && remaining <= dp(context, 420)) nextPage();
         });
 
-        pageNotice = new LookupNoticeView(context);
-        addView(pageNotice, pageNotice.aboveBottomBar());
+        pageNotice = new ToastView(context);
+        addView(pageNotice, pageNotice.bottomLayout(16));
 
         updateChips();
         loadDataset();
@@ -307,7 +291,7 @@ public final class ListingScreen extends FrameLayout {
     }
 
     private void showNotice(String message, int version) {
-        if (version == request) pageNotice.show(message, true);
+        if (version == request) pageNotice.show(message, R.drawable.ic_movi_warning);
     }
 
     private void append(List<ListingRepository.Listing> page) {
@@ -494,10 +478,7 @@ public final class ListingScreen extends FrameLayout {
         emptyHeader = empty;
         Context context = getContext();
         applyTextRole(count, empty ? TextRole.SECTION_TITLE : TextRole.ITEM_TITLE);
-        FrameLayout.LayoutParams title = (FrameLayout.LayoutParams) count.getLayoutParams();
-        title.gravity = empty ? Gravity.START | Gravity.CENTER_VERTICAL : Gravity.CENTER;
-        title.setMarginStart(empty ? dp(context, 52) : 0);
-        count.setLayoutParams(title);
+        count.setGravity(empty ? Gravity.START | Gravity.CENTER_VERTICAL : Gravity.CENTER);
         LinearLayout.LayoutParams filters = (LinearLayout.LayoutParams) chipScroll.getLayoutParams();
         filters.height = dp(context, empty ? 72 : 48);
         chipScroll.setLayoutParams(filters);
@@ -542,7 +523,7 @@ public final class ListingScreen extends FrameLayout {
         search(false);
         int version = request;
         postDelayed(() -> {
-            if (version == request) pageNotice.show("매물이 바뀌어 목록을 새로 불러왔어요.", false);
+            if (version == request) pageNotice.show("매물이 바뀌어 목록을 새로 불러왔어요.", 0);
         }, 280);
         return true;
     }
