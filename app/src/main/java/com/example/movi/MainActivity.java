@@ -22,8 +22,8 @@ import com.example.movi.listing.SearchFaults;
 import com.example.movi.listing.SearchFlow;
 import com.example.movi.ui.components.BottomBarView;
 import com.example.movi.ui.components.BottomBarView.Tab;
-import com.example.movi.ui.components.MoviViews;
-import com.example.movi.ui.components.MoviViews.TextRole;
+import com.example.movi.ui.components.Views;
+import com.example.movi.ui.components.Views.TextRole;
 
 public class MainActivity extends AppCompatActivity {
     private Tab selectedTab = Tab.HOME;
@@ -138,16 +138,16 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setGravity(Gravity.CENTER);
-        panel.setPadding(0, 0, 0, MoviViews.dp(this, 72));
+        panel.setPadding(0, 0, 0, Views.dp(this, 72));
         ImageView image = new ImageView(this);
         image.setImageResource(R.drawable.movi_empty_result);
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        int imageSize = MoviViews.dp(this, 128);
+        int imageSize = Views.dp(this, 128);
         panel.addView(image, new LinearLayout.LayoutParams(imageSize, imageSize));
-        TextView title = MoviViews.text(this, getString(R.string.movi_preparing), TextRole.SECTION_TITLE, MoviViews.color(this, R.color.movi_text));
+        TextView title = Views.text(this, getString(R.string.movi_preparing), TextRole.SECTION_TITLE, Views.color(this, R.color.movi_text));
         LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        titleParams.topMargin = MoviViews.dp(this, 12);
+        titleParams.topMargin = Views.dp(this, 12);
         panel.addView(title, titleParams);
         return panel;
     }

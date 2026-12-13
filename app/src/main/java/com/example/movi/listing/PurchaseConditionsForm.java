@@ -25,8 +25,8 @@ import android.widget.TextView;
 
 
 import com.example.movi.R;
-import com.example.movi.ui.components.MoviViews.TextRole;
-import com.example.movi.ui.components.MoviViews;
+import com.example.movi.ui.components.Views.TextRole;
+import com.example.movi.ui.components.Views;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -59,7 +59,7 @@ final class PurchaseConditionsForm {
         purchaseFuel = draft.fuel;
         form = new LinearLayout(context);
         form.setOrientation(LinearLayout.VERTICAL);
-        int padding = MoviViews.dp(context, 20);
+        int padding = Views.dp(context, 20);
         form.setPadding(padding, 0, padding, padding);
 
         addFuelChips();
@@ -68,27 +68,27 @@ final class PurchaseConditionsForm {
         maxMileage = addNumber("최대 주행거리 (km)", draft.maxMileage, false);
         mileageError = pair(minMileage, maxMileage, "km");
         addLabel("옵션", TextRole.SECTION_TITLE, 20);
-        TextView help = MoviViews.text(context, "고른 옵션이 모두 있는 매물을 찾아요.", TextRole.SUPPORTING,
-                MoviViews.color(context, R.color.movi_secondary));
+        TextView help = Views.text(context, "고른 옵션이 모두 있는 매물을 찾아요.", TextRole.SUPPORTING,
+                Views.color(context, R.color.movi_secondary));
         LinearLayout.LayoutParams helpParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        helpParams.topMargin = MoviViews.dp(context, 8);
+        helpParams.topMargin = Views.dp(context, 8);
         form.addView(help, helpParams);
         options = new LinearLayout(context);
         options.setGravity(Gravity.CENTER_VERTICAL);
-        options.setPadding(MoviViews.dp(context, 12), 0, MoviViews.dp(context, 16), 0);
-        options.setBackground(MoviViews.surface(context, MoviViews.color(context, R.color.movi_card),
-                12, MoviViews.color(context, R.color.movi_control_border)));
-        TextView optionTitle = MoviViews.text(context, "옵션 목록 보기", TextRole.ITEM_TITLE,
-                MoviViews.color(context, R.color.movi_text));
+        options.setPadding(Views.dp(context, 12), 0, Views.dp(context, 16), 0);
+        options.setBackground(Views.surface(context, Views.color(context, R.color.movi_card),
+                12, Views.color(context, R.color.movi_control_border)));
+        TextView optionTitle = Views.text(context, "옵션 목록 보기", TextRole.ITEM_TITLE,
+                Views.color(context, R.color.movi_text));
         options.addView(optionTitle, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        optionCount = MoviViews.text(context, "", TextRole.SUPPORTING, MoviViews.color(context, R.color.movi_secondary));
+        optionCount = Views.text(context, "", TextRole.SUPPORTING, Views.color(context, R.color.movi_secondary));
         optionCount.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, R.drawable.ic_movi_next, 0);
-        optionCount.setCompoundDrawablePadding(MoviViews.dp(context, 8));
+        optionCount.setCompoundDrawablePadding(Views.dp(context, 8));
         options.addView(optionCount);
         LinearLayout.LayoutParams optionParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, MoviViews.dp(context, 48));
-        optionParams.topMargin = MoviViews.dp(context, 8);
+                LinearLayout.LayoutParams.MATCH_PARENT, Views.dp(context, 48));
+        optionParams.topMargin = Views.dp(context, 8);
         form.addView(options, optionParams);
         updateOptionsLabel();
         addLabel("현금 예산", TextRole.LABEL, 18);
@@ -104,40 +104,40 @@ final class PurchaseConditionsForm {
         page.setOrientation(LinearLayout.VERTICAL);
         LinearLayout header = new LinearLayout(context);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(MoviViews.dp(context, 20), 0, MoviViews.dp(context, 20), 0);
+        header.setPadding(Views.dp(context, 20), 0, Views.dp(context, 20), 0);
         page.addView(header, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, MoviViews.dp(context, 72)));
-        TextView title = MoviViews.text(context, "조건 고르기", TextRole.SECTION_TITLE, MoviViews.color(context, R.color.movi_text));
+                LinearLayout.LayoutParams.MATCH_PARENT, Views.dp(context, 72)));
+        TextView title = Views.text(context, "조건 고르기", TextRole.SECTION_TITLE, Views.color(context, R.color.movi_text));
         header.addView(title, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         android.widget.ImageButton cancel = new android.widget.ImageButton(context);
-        cancel.setBackground(MoviViews.surface(context, MoviViews.color(context, R.color.movi_canvas),
-                22, MoviViews.color(context, R.color.movi_border)));
+        cancel.setBackground(Views.surface(context, Views.color(context, R.color.movi_canvas),
+                22, Views.color(context, R.color.movi_border)));
         cancel.setImageResource(R.drawable.ic_movi_close);
         cancel.setContentDescription("닫기");
         cancel.setOnClickListener(view -> close.run());
         header.addView(cancel, new LinearLayout.LayoutParams(
-                MoviViews.dp(context, 44), MoviViews.dp(context, 44)));
+                Views.dp(context, 44), Views.dp(context, 44)));
 
         ScrollView scroll = new ScrollView(context);
         scroll.setVerticalScrollBarEnabled(false);
         scroll.addView(form);
         page.addView(scroll, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        TextView button = MoviViews.text(context, "조건 적용", TextRole.LABEL, MoviViews.color(context, R.color.movi_on_action));
+        TextView button = Views.text(context, "조건 적용", TextRole.LABEL, Views.color(context, R.color.movi_on_action));
         button.setGravity(Gravity.CENTER);
         int[][] buttonStates = {{-android.R.attr.state_enabled}, {}};
         button.setTextColor(new ColorStateList(buttonStates, new int[]{
-                MoviViews.color(context, R.color.movi_disabled_text),
-                MoviViews.color(context, R.color.movi_on_action)}));
+                Views.color(context, R.color.movi_disabled_text),
+                Views.color(context, R.color.movi_on_action)}));
         StateListDrawable background = new StateListDrawable();
-        background.addState(buttonStates[0], MoviViews.surface(context,
-                MoviViews.color(context, R.color.movi_disabled_surface), 26, 0));
-        background.addState(buttonStates[1], MoviViews.surface(context,
-                MoviViews.color(context, R.color.movi_action), 26, 0));
+        background.addState(buttonStates[0], Views.surface(context,
+                Views.color(context, R.color.movi_disabled_surface), 26, 0));
+        background.addState(buttonStates[1], Views.surface(context,
+                Views.color(context, R.color.movi_action), 26, 0));
         button.setBackground(background);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, MoviViews.dp(context, 52));
-        params.setMargins(MoviViews.dp(context, 24), MoviViews.dp(context, 8), MoviViews.dp(context, 24),
-                MoviViews.dp(context, 84));
+                LinearLayout.LayoutParams.MATCH_PARENT, Views.dp(context, 52));
+        params.setMargins(Views.dp(context, 24), Views.dp(context, 8), Views.dp(context, 24),
+                Views.dp(context, 84));
         page.addView(button, params);
         Runnable validate = () -> button.setEnabled(readQuery());
         attachValidation(validate);
@@ -172,29 +172,29 @@ final class PurchaseConditionsForm {
         LinearLayout heading = new LinearLayout(context);
         heading.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams headingParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, MoviViews.dp(context, 44));
-        headingParams.topMargin = MoviViews.dp(context, 8);
+                LinearLayout.LayoutParams.MATCH_PARENT, Views.dp(context, 44));
+        headingParams.topMargin = Views.dp(context, 8);
         form.addView(heading, headingParams);
-        TextView headingLabel = MoviViews.text(context, "차량 연료", TextRole.SECTION_TITLE,
-                MoviViews.color(context, R.color.movi_text));
+        TextView headingLabel = Views.text(context, "차량 연료", TextRole.SECTION_TITLE,
+                Views.color(context, R.color.movi_text));
         heading.addView(headingLabel, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        TextView clear = MoviViews.text(context, "전체 해제", TextRole.SUPPORTING,
-                MoviViews.color(context, R.color.movi_action_text));
+        TextView clear = Views.text(context, "전체 해제", TextRole.SUPPORTING,
+                Views.color(context, R.color.movi_action_text));
         clear.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         clear.setOnClickListener(view -> {
             selectFuel("");
         });
-        heading.addView(clear, new LinearLayout.LayoutParams(MoviViews.dp(context, 80), MoviViews.dp(context, 44)));
+        heading.addView(clear, new LinearLayout.LayoutParams(Views.dp(context, 80), Views.dp(context, 44)));
         List<String> fuels = Arrays.asList("", "가솔린", "디젤", "하이브리드", "전기", "LPG");
         for (int start = 0; start < fuels.size(); start += 3) {
             LinearLayout row = new LinearLayout(context);
             LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, MoviViews.dp(context, 44));
-            rowParams.topMargin = MoviViews.dp(context, 8);
+                    LinearLayout.LayoutParams.MATCH_PARENT, Views.dp(context, 44));
+            rowParams.topMargin = Views.dp(context, 8);
             form.addView(row, rowParams);
             for (int i = start; i < start + 3; i++) {
                 String value = fuels.get(i);
-                TextView label = MoviViews.chip(context, value.isEmpty() ? "전체"
+                TextView label = Views.chip(context, value.isEmpty() ? "전체"
                         : "가솔린".equals(value) ? "휘발유" : value, 0, true);
                 label.setBackground(null);
                 label.setPadding(0, 0, 0, 0);
@@ -203,7 +203,7 @@ final class PurchaseConditionsForm {
                 chip.setContentDescription(label.getText());
                 chip.addView(label, new FrameLayout.LayoutParams(
                         FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
-                int inset = MoviViews.dp(context, 12);
+                int inset = Views.dp(context, 12);
                 chip.setPaddingRelative(inset, 0, inset, 0);
                 chip.setTag(value);
                 chip.setOnClickListener(view -> {
@@ -211,7 +211,7 @@ final class PurchaseConditionsForm {
                 });
                 LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0,
                         LinearLayout.LayoutParams.MATCH_PARENT, 1);
-                if (i != start) params.setMarginStart(MoviViews.dp(context, 8));
+                if (i != start) params.setMarginStart(Views.dp(context, 8));
                 row.addView(chip, params);
                 fuelChips.add(chip);
             }
@@ -234,9 +234,9 @@ final class PurchaseConditionsForm {
             target[i] = selected ? 1f : 0f;
             chip.setSelected(selected);
             if (!animate) {
-                RippleDrawable background = MoviViews.selectableSurface(context,
-                        MoviViews.color(context, R.color.movi_card), 22, MoviViews.color(context, R.color.movi_border));
-                int ripple = (MoviViews.color(context, R.color.movi_text) & 0x00FFFFFF) | 0x0C000000;
+                RippleDrawable background = Views.selectableSurface(context,
+                        Views.color(context, R.color.movi_card), 22, Views.color(context, R.color.movi_border));
+                int ripple = (Views.color(context, R.color.movi_text) & 0x00FFFFFF) | 0x0C000000;
                 background.setColor(ColorStateList.valueOf(ripple));
                 chip.setBackground(background);
                 fuelChecks[i] = context.getDrawable(R.drawable.ic_movi_check).mutate();
@@ -262,20 +262,20 @@ final class PurchaseConditionsForm {
             RippleDrawable background = (RippleDrawable) chip.getBackground();
             GradientDrawable surface = (GradientDrawable) background.getDrawable(0);
             surface.setColor(fuelColor(fuelProgress[i], R.color.movi_card, R.color.movi_selection));
-            surface.setStroke(MoviViews.dp(context, 1),
+            surface.setStroke(Views.dp(context, 1),
                     fuelColor(fuelProgress[i], R.color.movi_border, R.color.movi_action_text));
             label.setTextColor(fuelColor(fuelProgress[i], R.color.movi_secondary, R.color.movi_action_text));
             Drawable check = fuelChecks[i];
             int width = Math.round(check.getIntrinsicWidth() * fuelProgress[i]);
             check.setAlpha(Math.round(255 * fuelProgress[i]));
             check.setBounds(0, 0, width, check.getIntrinsicHeight());
-            label.setCompoundDrawablePadding(Math.round(MoviViews.dp(context, 4) * fuelProgress[i]));
+            label.setCompoundDrawablePadding(Math.round(Views.dp(context, 4) * fuelProgress[i]));
             label.setCompoundDrawablesRelative(width == 0 ? null : check, null, null, null);
         }
     }
 
     private int fuelColor(float progress, int unselected, int selected) {
-        return (int) fuelColors.evaluate(progress, MoviViews.color(context, unselected), MoviViews.color(context, selected));
+        return (int) fuelColors.evaluate(progress, Views.color(context, unselected), Views.color(context, selected));
     }
 
     private void selectFuel(String value) {
@@ -292,14 +292,14 @@ final class PurchaseConditionsForm {
         addBoundary(row, maximum, "최대", units);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        params.topMargin = MoviViews.dp(context, 8);
+        params.topMargin = Views.dp(context, 8);
         form.addView(row, params);
-        TextView error = MoviViews.text(context, "", TextRole.DETAIL, MoviViews.color(context, R.color.movi_error));
+        TextView error = Views.text(context, "", TextRole.DETAIL, Views.color(context, R.color.movi_error));
         error.setVisibility(View.GONE);
         error.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         LinearLayout.LayoutParams messageParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        messageParams.topMargin = MoviViews.dp(context, 8);
+        messageParams.topMargin = Views.dp(context, 8);
         form.addView(error, messageParams);
         return error;
     }
@@ -309,20 +309,20 @@ final class PurchaseConditionsForm {
         field.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1);
-        if (row.getChildCount() > 0) params.setMarginStart(MoviViews.dp(context, 16));
+        if (row.getChildCount() > 0) params.setMarginStart(Views.dp(context, 16));
         row.addView(field, params);
-        TextView caption = MoviViews.text(context, label, TextRole.CAPTION, MoviViews.color(context, R.color.movi_secondary));
+        TextView caption = Views.text(context, label, TextRole.CAPTION, Views.color(context, R.color.movi_secondary));
         input.setId(View.generateViewId());
         caption.setLabelFor(input.getId());
         field.addView(caption);
         LinearLayout box = new LinearLayout(context);
         box.setGravity(Gravity.CENTER_VERTICAL);
-        box.setPadding(MoviViews.dp(context, 12), 0, MoviViews.dp(context, 12), 0);
-        box.setBackground(MoviViews.surface(context, MoviViews.color(context, R.color.movi_card), 16,
-                MoviViews.color(context, R.color.movi_control_border)));
+        box.setPadding(Views.dp(context, 12), 0, Views.dp(context, 12), 0);
+        box.setBackground(Views.surface(context, Views.color(context, R.color.movi_card), 16,
+                Views.color(context, R.color.movi_control_border)));
         LinearLayout.LayoutParams boxParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, MoviViews.dp(context, 44));
-        boxParams.topMargin = MoviViews.dp(context, 6);
+                LinearLayout.LayoutParams.MATCH_PARENT, Views.dp(context, 44));
+        boxParams.topMargin = Views.dp(context, 6);
         field.addView(box, boxParams);
         input.setHint("제한 없음");
         input.setBackground(null);
@@ -332,7 +332,7 @@ final class PurchaseConditionsForm {
         valueArea.addView(input, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         input.setHorizontallyScrolling(true);
-        TextView display = MoviViews.text(context, "", TextRole.LABEL, MoviViews.color(context, R.color.movi_text));
+        TextView display = Views.text(context, "", TextRole.LABEL, Views.color(context, R.color.movi_text));
         display.setGravity(Gravity.CENTER_VERTICAL);
         display.setMaxLines(1);
         display.setEllipsize(TextUtils.TruncateAt.END);
@@ -342,7 +342,7 @@ final class PurchaseConditionsForm {
             boolean editing = input.hasFocus();
             boolean empty = input.length() == 0;
             display.setText(empty ? input.getHint() : input.getText().toString());
-            display.setTextColor(MoviViews.color(context, empty ? R.color.movi_secondary : R.color.movi_text));
+            display.setTextColor(Views.color(context, empty ? R.color.movi_secondary : R.color.movi_text));
             display.setVisibility(editing ? View.GONE : View.VISIBLE);
             input.setVisibility(editing ? View.VISIBLE : View.INVISIBLE);
         };
@@ -367,10 +367,10 @@ final class PurchaseConditionsForm {
             }
         });
         refresh.run();
-        TextView unit = MoviViews.text(context, units, TextRole.CAPTION, MoviViews.color(context, R.color.movi_secondary));
+        TextView unit = Views.text(context, units, TextRole.CAPTION, Views.color(context, R.color.movi_secondary));
         LinearLayout.LayoutParams unitParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        unitParams.setMarginStart(MoviViews.dp(context, 8));
+        unitParams.setMarginStart(Views.dp(context, 8));
         box.addView(unit, unitParams);
     }
 
@@ -409,9 +409,9 @@ final class PurchaseConditionsForm {
     }
 
     private void setBorder(EditText input, boolean invalid) {
-        ((View) input.getParent().getParent()).setBackground(MoviViews.surface(context,
-                MoviViews.color(context, R.color.movi_card), 16,
-                MoviViews.color(context, invalid ? R.color.movi_error : R.color.movi_control_border)));
+        ((View) input.getParent().getParent()).setBackground(Views.surface(context,
+                Views.color(context, R.color.movi_card), 16,
+                Views.color(context, invalid ? R.color.movi_error : R.color.movi_control_border)));
     }
 
     private void updateOptionsLabel() {
@@ -419,17 +419,17 @@ final class PurchaseConditionsForm {
     }
 
     private void addLabel(String title, TextRole role, int topMargin) {
-        TextView label = MoviViews.text(context, title, role, MoviViews.color(context, R.color.movi_text));
+        TextView label = Views.text(context, title, role, Views.color(context, R.color.movi_text));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        params.topMargin = MoviViews.dp(context, topMargin);
+        params.topMargin = Views.dp(context, topMargin);
         form.addView(label, params);
     }
 
     private EditText addNumber(String title, long existing, boolean money) {
         EditText input = new EditText(context);
         input.setHint(title);
-        MoviViews.applyTextRole(input, TextRole.LABEL);
+        Views.applyTextRole(input, TextRole.LABEL);
         input.setSingleLine(true);
         input.setRawInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED
                 | InputType.TYPE_NUMBER_FLAG_DECIMAL);
