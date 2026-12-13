@@ -13,13 +13,13 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.example.movi.R;
-import com.example.movi.ui.components.MoviViews.TextRole;
+import com.example.movi.ui.components.Views.TextRole;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static com.example.movi.ui.components.MoviViews.*;
+import static com.example.movi.ui.components.Views.*;
 
 final class ListingDetailView extends ScrollView {
     private ImageView photo;

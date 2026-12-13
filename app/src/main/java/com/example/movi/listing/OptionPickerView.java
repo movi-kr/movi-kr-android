@@ -6,7 +6,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.FrameLayout;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -14,7 +13,8 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.example.movi.R;
-import com.example.movi.ui.components.MoviViews.TextRole;
+import com.example.movi.ui.components.TopBarView;
+import com.example.movi.ui.components.Views.TextRole;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 
-import static com.example.movi.ui.components.MoviViews.*;
+import static com.example.movi.ui.components.Views.*;
 
 final class OptionPickerView extends FrameLayout {
     private static final String SELECTED = "선택한 옵션";
@@ -181,29 +181,8 @@ final class OptionPickerView extends FrameLayout {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setBackgroundColor(color(context, R.color.movi_canvas));
         addView(page, new FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
-        FrameLayout header = new FrameLayout(context);
-        page.addView(header, row(60, 0));
         TextView heading = text(context, title, TextRole.SECTION_TITLE, color(context, R.color.movi_text));
-        header.addView(heading, new FrameLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT,
-                Gravity.CENTER));
-        ImageButton back = new ImageButton(context);
-        back.setImageResource(R.drawable.ic_movi_back);
-        back.setBackgroundResource(android.R.drawable.list_selector_background);
-        back.setContentDescription("뒤로");
-        back.setOnClickListener(view -> back());
-        FrameLayout.LayoutParams backParams = new FrameLayout.LayoutParams(dp(context, 44), dp(context, 44),
-                Gravity.START | Gravity.CENTER_VERTICAL);
-        backParams.setMarginStart(dp(context, 12));
-        header.addView(back, backParams);
-        ImageButton closeButton = new ImageButton(context);
-        closeButton.setImageResource(R.drawable.ic_movi_close);
-        closeButton.setBackgroundResource(android.R.drawable.list_selector_background);
-        closeButton.setContentDescription("닫기");
-        closeButton.setOnClickListener(view -> closePicker());
-        FrameLayout.LayoutParams closeParams = new FrameLayout.LayoutParams(dp(context, 44), dp(context, 44),
-                Gravity.END | Gravity.CENTER_VERTICAL);
-        closeParams.setMarginEnd(dp(context, 12));
-        header.addView(closeButton, closeParams);
+        page.addView(new TopBarView(context, heading, this::back, this::closePicker), row(60, 0));
         return page;
     }
 

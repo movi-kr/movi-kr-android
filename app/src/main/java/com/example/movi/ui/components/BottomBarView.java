@@ -208,7 +208,7 @@ public class BottomBarView extends FrameLayout {
         if (animate && motion && (distance >= 1f || indicator.getScaleX() != 1f)) {
             long duration = 210 + Math.round(120 * Math.min(1f, distance / Math.max(1, getWidth() / 2f)));
             indicator.animate().translationX(translation).scaleX(1f).scaleY(1f).setDuration(duration)
-                    .setInterpolator(MoviViews.SELECTION_EASE).start();
+                    .setInterpolator(Views.SELECTION_EASE).start();
         } else {
             indicator.setTranslationX(translation);
             indicator.setScaleX(dragging && motion ? 1.06f : 1f);

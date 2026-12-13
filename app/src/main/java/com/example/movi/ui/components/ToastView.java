@@ -6,18 +6,19 @@ import android.graphics.Canvas;
 import android.view.Gravity;
 import android.widget.FrameLayout;
 
+import androidx.annotation.DrawableRes;
 import androidx.appcompat.widget.AppCompatTextView;
 import androidx.core.widget.TextViewCompat;
 
 import com.example.movi.R;
 
-import static com.example.movi.ui.components.MoviViews.*;
+import static com.example.movi.ui.components.Views.*;
 
-public final class LookupNoticeView extends AppCompatTextView {
+public final class ToastView extends AppCompatTextView {
     private final Runnable dismiss = this::clear;
     private boolean dismissScheduled;
 
-    public LookupNoticeView(Context context) {
+    public ToastView(Context context) {
         super(context);
         applyTextRole(this, TextRole.CAPTION);
         setTextColor(color(context, R.color.movi_canvas));
@@ -30,9 +31,9 @@ public final class LookupNoticeView extends AppCompatTextView {
         setVisibility(GONE);
     }
 
-    public void show(CharSequence message, boolean warning) {
+    public void show(CharSequence message, @DrawableRes int icon) {
         cancelDismiss();
-        setCompoundDrawablesRelativeWithIntrinsicBounds(warning ? R.drawable.ic_movi_warning : 0, 0, 0, 0);
+        setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0, 0, 0);
         TextViewCompat.setCompoundDrawableTintList(this, ColorStateList.valueOf(getCurrentTextColor()));
         setCompoundDrawablePadding(dp(getContext(), 6));
         setText(message);
@@ -46,8 +47,8 @@ public final class LookupNoticeView extends AppCompatTextView {
         setVisibility(GONE);
     }
 
-    public FrameLayout.LayoutParams aboveBottomBar() {
-        int margin = dp(getContext(), 16);
+    public FrameLayout.LayoutParams bottomLayout(int horizontalMarginDp) {
+        int margin = dp(getContext(), horizontalMarginDp);
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);

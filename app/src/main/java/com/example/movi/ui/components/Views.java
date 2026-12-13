@@ -15,10 +15,10 @@ import androidx.core.widget.TextViewCompat;
 
 import com.example.movi.R;
 
-public final class MoviViews {
+public final class Views {
     public static final Interpolator SELECTION_EASE = new PathInterpolator(0.22f, 0.72f, 0.24f, 1f);
 
-    private MoviViews() {}
+    private Views() {}
 
     public enum TextRole {
         TITLE(R.style.TextAppearance_Movi_Title, R.dimen.movi_title_line_height, 700),

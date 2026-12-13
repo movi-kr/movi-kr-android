@@ -13,14 +13,14 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.example.movi.R;
-import com.example.movi.ui.components.MoviViews.TextRole;
+import com.example.movi.ui.components.Views.TextRole;
 import com.example.movi.listing.ListingRepository;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static com.example.movi.ui.components.MoviViews.*;
+import static com.example.movi.ui.components.Views.*;
 
 public final class ListingCardView extends LinearLayout {
     private final ImageView photo;

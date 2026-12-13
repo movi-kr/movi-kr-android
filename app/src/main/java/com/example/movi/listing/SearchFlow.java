@@ -9,6 +9,7 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -22,8 +23,9 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.example.movi.R;
-import com.example.movi.ui.components.MoviViews.TextRole;
-import com.example.movi.ui.components.LookupNoticeView;
+import com.example.movi.ui.components.TopBarView;
+import com.example.movi.ui.components.Views.TextRole;
+import com.example.movi.ui.components.ToastView;
 import com.example.movi.ui.components.SkeletonView;
 
 import androidx.core.view.ViewCompat;
@@ -41,7 +43,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
-import static com.example.movi.ui.components.MoviViews.*;
+import static com.example.movi.ui.components.Views.*;
 
 public final class SearchFlow extends FrameLayout {
     private enum Page { START, KEYWORD, KEYWORD_EMPTY, MANUFACTURER, MODEL, YEAR, PURCHASE, OPTIONS, RESULTS }
@@ -50,7 +52,7 @@ public final class SearchFlow extends FrameLayout {
     private final ExecutorService loader = Executors.newSingleThreadExecutor();
     private final ListingRepository repository;
     private final SearchFaults faults;
-    private final LookupNoticeView lookupNotice;
+    private final ToastView lookupNotice;
     private final Runnable exit;
     private ListingRepository.Dataset dataset;
     private ListingRepository.Query confirmed;
@@ -68,7 +70,7 @@ public final class SearchFlow extends FrameLayout {
         super(context);
         this.exit = exit;
         this.faults = faults;
-        lookupNotice = new LookupNoticeView(context);
+        lookupNotice = new ToastView(context);
         repository = new ListingRepository(context.getAssets());
         confirmed = ListingRepository.Query.restore(state == null ? null : state.getBundle("confirmed"));
         if (state != null) {
@@ -313,7 +315,7 @@ public final class SearchFlow extends FrameLayout {
         ScrollView suggestions = scroll();
         layout.addView(suggestions, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, 0, 1));
         LinearLayout rows = column();
-        rows.setPadding(dp(context, 24), dp(context, 12), dp(context, 24), 0);
+        rows.setPadding(dp(context, 24), dp(context, 16), dp(context, 24), 0);
         suggestions.addView(rows);
         suggestions.setPadding(0, 0, 0, dp(context, 84));
         ViewCompat.setOnApplyWindowInsetsListener(suggestions, (view, insets) -> {
@@ -364,22 +366,30 @@ public final class SearchFlow extends FrameLayout {
         rows.removeAllViews();
         if (dataset == null || keyword.trim().isEmpty()) return;
         Context context = getContext();
-        for (ListingRepository.ModelSuggestion suggestion : dataset.suggestModels(keyword)) {
+        List<ListingRepository.ModelSuggestion> matches = dataset.suggestModels(keyword);
+        if (matches.isEmpty()) return;
+        TextView heading = text(context, "차량 모델", TextRole.SUPPORTING, color(context, R.color.movi_secondary));
+        heading.setPadding(dp(context, 4), 0, dp(context, 4), 0);
+        ViewCompat.setAccessibilityHeading(heading, true);
+        rows.addView(heading, rowParams(28, 0));
+        TypedValue feedback = new TypedValue();
+        context.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, feedback, true);
+        for (ListingRepository.ModelSuggestion suggestion : matches) {
             ListingRepository.Listing item = suggestion.listing;
             LinearLayout row = new LinearLayout(context);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setBackground(selectableSurface(context, color(context, R.color.movi_card), 12, 0));
-            row.setPadding(dp(context, 12), 0, dp(context, 12), 0);
-            rows.addView(row, rowParams(68, 8));
+            row.setBackgroundResource(feedback.resourceId);
+            row.setPadding(dp(context, 4), 0, dp(context, 4), 0);
+            rows.addView(row, rowParams(64, 0));
 
             LinearLayout labels = column();
             LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0, LayoutParams.WRAP_CONTENT, 1);
             row.addView(labels, labelParams);
-            String name = item.modelCode.isEmpty() ? item.title() : item.title() + " (" + item.modelCode + ")";
-            labels.addView(text(context, name, TextRole.ITEM_TITLE, color(context, R.color.movi_text)));
+            labels.addView(text(context, item.title(), TextRole.LABEL, color(context, R.color.movi_text)));
             String years = suggestion.firstYear == suggestion.lastYear ? suggestion.firstYear + "년식"
-                    : suggestion.firstYear + "년 ~ " + suggestion.lastYear + "년";
-            labels.addView(text(context, years, TextRole.SUPPORTING, color(context, R.color.movi_secondary)));
+                    : suggestion.firstYear + "~" + suggestion.lastYear + "년식";
+            labels.addView(text(context, years, TextRole.DETAIL, color(context, R.color.movi_secondary)),
+                    rowParams(LayoutParams.WRAP_CONTENT, 4));
             row.setOnClickListener(view -> {
                 ListingRepository.Query query = new ListingRepository.Query();
                 query.copyPurchaseConditionsFrom(confirmed);
@@ -459,6 +469,10 @@ public final class SearchFlow extends FrameLayout {
         TextView edit = primaryButton("검색어 수정");
         edit.setOnClickListener(view -> showKeyword());
         body.addView(edit, rowParams(52, 16));
+    }
+
+    public void openListings() {
+        showResults(new ListingRepository.Query(), null);
     }
 
     private void showResults(ListingRepository.Query submitted, Bundle state) {
@@ -752,25 +766,8 @@ public final class SearchFlow extends FrameLayout {
 
     private View toolbar(String title, boolean close) {
         Context context = getContext();
-        FrameLayout bar = new FrameLayout(context);
-        ImageButton back = iconButton(R.drawable.ic_movi_back, "뒤로", this::goBack);
-        FrameLayout.LayoutParams backParams = new FrameLayout.LayoutParams(
-                dp(context, 44), dp(context, 44), Gravity.START | Gravity.CENTER_VERTICAL);
-        backParams.setMarginStart(dp(context, 12));
-        bar.addView(back, backParams);
         TextView heading = text(context, title, TextRole.SECTION_TITLE, color(context, R.color.movi_text));
-        FrameLayout.LayoutParams titleParams = new FrameLayout.LayoutParams(
-                LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.START | Gravity.CENTER_VERTICAL);
-        titleParams.setMarginStart(dp(context, 64));
-        bar.addView(heading, titleParams);
-        if (close) {
-            ImageButton button = iconButton(R.drawable.ic_movi_close, "닫기", this::showStart);
-            FrameLayout.LayoutParams closeParams = new FrameLayout.LayoutParams(
-                    dp(context, 44), dp(context, 44), Gravity.END | Gravity.CENTER_VERTICAL);
-            closeParams.setMarginEnd(dp(context, 12));
-            bar.addView(button, closeParams);
-        }
-        return bar;
+        return new TopBarView(context, heading, this::goBack, close ? this::showStart : null);
     }
 
     private View actionRow(int icon, String title, String caption, Runnable action) {
@@ -820,8 +817,8 @@ public final class SearchFlow extends FrameLayout {
     }
 
     private void notice(String message) {
-        if (lookupNotice.getParent() == null) addView(lookupNotice, lookupNotice.aboveBottomBar());
-        lookupNotice.show(message, false);
+        if (lookupNotice.getParent() == null) addView(lookupNotice, lookupNotice.bottomLayout(16));
+        lookupNotice.show(message, 0);
     }
 
     private TextView primaryButton(String title) {
