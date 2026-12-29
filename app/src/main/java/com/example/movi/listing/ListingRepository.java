@@ -31,25 +31,64 @@ public final class ListingRepository {
         return text.toLowerCase(Locale.ROOT).replaceAll("\\s+", "");
     }
 
+    static final class Inspection {
+        // A missing report and a report confirming zero repairs are distinct.
+        final boolean recorded;
+        final Map<String, String> repairs;
+        final String frame, accident, insurance;
+
+        Inspection(JSONObject item) throws JSONException {
+            JSONObject report = item.optJSONObject("inspection");
+            JSONArray panels = report == null ? null : report.optJSONArray("repairs");
+            recorded = panels != null;
+            Map<String, String> work = new LinkedHashMap<>();
+            if (recorded) {
+                for (int i = 0; i < panels.length(); i++) {
+                    JSONObject panel = panels.getJSONObject(i);
+                    work.put(panel.getString("part"), panel.getString("type"));
+                }
+            }
+            repairs = Collections.unmodifiableMap(work);
+            frame = report == null || report.isNull("frame") ? "" : report.getString("frame");
+            accident = item.isNull("accidentHistory") ? "" : item.getString("accidentHistory");
+            insurance = item.isNull("insuranceHistory") ? "" : item.getString("insuranceHistory");
+        }
+    }
+
     public static final class Listing {
         public final String id, manufacturer, model, modelCode, trim, fuel, priceType, imagePath, status;
+        public final String transmission, exteriorColor;
         public final int year, mileage;
         public final long price, transferAmount;
         public final List<String> options;
+        final List<String> photoPaths;
+        final Inspection inspection;
 
         Listing(JSONObject item) throws JSONException {
             id = item.getString("id");
+            inspection = new Inspection(item);
             manufacturer = item.getString("manufacturer");
             model = item.getString("model");
             modelCode = item.optString("modelCode");
             trim = item.isNull("trim") ? "" : item.optString("trim");
             fuel = item.isNull("fuel") ? "" : item.optString("fuel");
+            transmission = item.isNull("transmission") ? "" : item.optString("transmission");
+            exteriorColor = item.isNull("exteriorColor") ? "" : item.optString("exteriorColor");
             year = item.getInt("year");
             mileage = item.optInt("mileageKm", -1);
             price = item.optLong("priceAmountWon", -1);
             transferAmount = item.optLong("transferAmountWon", -1);
             priceType = item.optString("priceType");
             imagePath = item.isNull("imagePath") ? "" : item.optString("imagePath");
+            List<String> paths = new ArrayList<>();
+            JSONArray gallery = item.optJSONArray("detailPhotos");
+            if (gallery != null) {
+                for (int i = 0; i < gallery.length(); i++) {
+                    if (!gallery.isNull(i) && !gallery.getString(i).isEmpty()) paths.add(gallery.getString(i));
+                }
+            }
+            if (paths.isEmpty() && !imagePath.isEmpty()) paths.add(imagePath);
+            photoPaths = Collections.unmodifiableList(paths);
             status = item.optString("saleStatus");
             JSONArray optionIds = item.optJSONArray("verified_option_ids");
             List<String> verified = new ArrayList<>();
@@ -61,17 +100,21 @@ public final class ListingRepository {
 
         Listing(Listing source, long price, String status) {
             this.id = source.id;
+            this.inspection = source.inspection;
             this.manufacturer = source.manufacturer;
             this.model = source.model;
             this.modelCode = source.modelCode;
             this.trim = source.trim;
             this.fuel = source.fuel;
+            this.transmission = source.transmission;
+            this.exteriorColor = source.exteriorColor;
             this.year = source.year;
             this.mileage = source.mileage;
             this.price = price;
             this.priceType = source.priceType;
             this.transferAmount = source.transferAmount;
             this.imagePath = source.imagePath;
+            this.photoPaths = source.photoPaths;
             this.status = status;
             this.options = source.options;
         }
