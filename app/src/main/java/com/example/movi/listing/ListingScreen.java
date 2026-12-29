@@ -189,6 +189,10 @@ public final class ListingScreen extends FrameLayout {
     }
 
     private void search(boolean refresh) {
+        search(refresh, null);
+    }
+
+    private void search(boolean refresh, String notice) {
         int version = ++request;
         long startedAt = SystemClock.uptimeMillis();
         boolean staleResponse = faults.take("late_response");
@@ -223,7 +227,9 @@ public final class ListingScreen extends FrameLayout {
                 cards.removeAllViews();
                 matches = result;
                 count.setText(String.format(Locale.KOREA, "매물 %,d대", matches.size()));
+                if (notice != null) pageNotice.show(notice, 0);
                 if (matches.isEmpty()) {
+                    restoreCount = restoreScroll = 0;
                     showEmpty();
                     return;
                 }
@@ -309,26 +315,24 @@ public final class ListingScreen extends FrameLayout {
 
     private void loadPhoto(String path, ListingCardView card) {
         if (path.isEmpty()) return;
-        loadPhoto(path, result -> {
-            if (card.getParent() == cards) card.setPhoto(result);
+        photos.execute(() -> {
+            Bitmap image = readPhoto(path);
+            if (image != null) post(() -> {
+                if (card.getParent() == cards) card.setPhoto(image);
+            });
         });
     }
 
-    private void loadPhoto(String path, Consumer<Bitmap> onPhoto) {
-        if (path.isEmpty()) return;
-        photos.execute(() -> {
-            Bitmap image = photoCache.get(path);
-            if (image == null) {
-                try (InputStream stream = getContext().getAssets().open(ListingRepository.ROOT + path)) {
-                    image = BitmapFactory.decodeStream(stream);
-                    if (image != null) photoCache.put(path, image);
-                } catch (IOException exception) {
-                    Log.w(TAG, "Unable to open photo " + path, exception);
-                }
-            }
-            Bitmap result = image;
-            if (result != null) post(() -> onPhoto.accept(result));
-        });
+    private Bitmap readPhoto(String path) {
+        Bitmap image = photoCache.get(path);
+        if (image != null) return image;
+        try (InputStream stream = getContext().getAssets().open(ListingRepository.ROOT + path)) {
+            image = BitmapFactory.decodeStream(stream);
+            if (image != null) photoCache.put(path, image);
+        } catch (IOException exception) {
+            Log.w(TAG, "Unable to open photo " + path, exception);
+        }
+        return image;
     }
 
     private void editFilters() {
@@ -488,17 +492,47 @@ public final class ListingScreen extends FrameLayout {
     }
 
     private void openDetails(ListingRepository.Listing item) {
+        if (detail != null) return;
         pageNotice.clear();
         detailOriginal = item;
-        detailChange = faults.take("detail_deleted") ? "deleted" : faults.take("detail_sold") ? "sold"
-                : faults.take("detail_price") ? "price" : faults.take("detail_reload") ? "reload" : "";
+        detailChange = "";
+        if ("SOLD".equals(item.status) || faults.take("detail_deleted")
+                || faults.take("detail_sold") || faults.take("detail_restricted")) {
+            updateResults(item, null);
+            return;
+        }
+        if (faults.take("detail_failure")) {
+            pageNotice.show("매물 정보를 불러오지 못했어요", 0);
+            return;
+        }
+        if (faults.take("detail_loading")) {
+            ListingDetailView loading = new ListingDetailView(getContext(), item, dataset, "loading", this::closeDetails);
+            detail = loading;
+            addView(loading, LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT);
+            postDelayed(() -> {
+                if (detail != loading || !isAttachedToWindow()) return;
+                removeView(loading);
+                detail = null;
+                openDetails(item);
+            }, 800);
+            return;
+        }
+        detailChange = faults.take("detail_price") && item.price > 0 ? "price"
+                : faults.take("detail_reload") ? "reload" : "";
         ListingRepository.Listing displayed = "price".equals(detailChange)
                 ? new ListingRepository.Listing(item, Math.max(0, item.price - 900000), item.status) : item;
-        detail = new ListingDetailView(getContext(), displayed, dataset.optionNames, detailChange, this::closeDetails);
+        detail = new ListingDetailView(getContext(), displayed, dataset, detailChange, this::closeDetails);
         addView(detail, new FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
         ListingDetailView visible = detail;
-        loadPhoto(item.imagePath, image -> {
-            if (visible == detail) visible.setPhoto(image);
+        photos.execute(() -> {
+            List<Bitmap> images = new ArrayList<>();
+            for (String path : item.photoPaths) {
+                Bitmap image = readPhoto(path);
+                if (image != null) images.add(image);
+            }
+            post(() -> {
+                if (visible == detail) visible.setPhotos(images);
+            });
         });
     }
 
@@ -506,25 +540,21 @@ public final class ListingScreen extends FrameLayout {
         if (detail == null) return false;
         removeView(detail);
         detail = null;
-        if (detailChange.isEmpty()) return true;
+        if (detailChange.isEmpty() || "reload".equals(detailChange)) return true;
+        long price = Math.max(0, detailOriginal.price - 900000);
+        updateResults(detailOriginal, new ListingRepository.Listing(detailOriginal, price, detailOriginal.status));
+        return true;
+    }
+
+    private void updateResults(ListingRepository.Listing original, ListingRepository.Listing replacement) {
         List<ListingRepository.Listing> updated = new ArrayList<>(dataset.listings);
-        int position = updated.indexOf(detailOriginal);
-        if (position < 0) return true;
-        if ("deleted".equals(detailChange)) updated.remove(position);
-        else if ("sold".equals(detailChange)) {
-            updated.set(position, new ListingRepository.Listing(detailOriginal, detailOriginal.price, "SOLD"));
-        } else {
-            long price = Math.max(0, detailOriginal.price - 900000);
-            updated.set(position, new ListingRepository.Listing(detailOriginal, price, detailOriginal.status));
-        }
+        int position = updated.indexOf(original);
+        if (position < 0) return;
+        if (replacement == null) updated.remove(position);
+        else updated.set(position, replacement);
         dataset = dataset.withListings(updated);
         restoreCount = loaded;
         restoreScroll = scroll.getScrollY();
-        search(false);
-        int version = request;
-        postDelayed(() -> {
-            if (version == request) pageNotice.show("매물이 바뀌어 목록을 새로 불러왔어요.", 0);
-        }, 280);
-        return true;
+        search(false, replacement == null ? "매물을 찾을 수 없어요" : null);
     }
 }
